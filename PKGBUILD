@@ -2,7 +2,7 @@
 # Contributor: Aleksana QwQ <me@aleksana.moe>
 
 pkgname=libcue
-pkgver=2.4.3
+pkgver=2.4.4
 pkgrel=1
 pkgdesc='Parses so-called cue sheets and handles the parsed data'
 url='https://github.com/lipnitsk/libcue/'
@@ -10,7 +10,7 @@ arch=(x86_64 aarch64 riscv64 loongarch64)
 license=('GPL2')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/lipnitsk/libcue/archive/v$pkgver.tar.gz")
 makedepends=('cmake' 'bison' 'flex')
-sha512sums=('f8ad2650f1a13eb9076f9577cde8453280789d2ee7dec83c6f7ec35f06c77c3e935e26d0e20042c7a6294bccaaebc8391cb586653b45fd45c1209428e860f210')
+sha512sums=('c080905dda6dd3f7d8b548bd134bffb58a7a18850b6b66500b3f25bac6235d297e9c87418b6ccc56a84a2b8d1d9a465fe94898e082f1d3665cd41735d4161b1c')
 
 build()
 {
