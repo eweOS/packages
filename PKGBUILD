@@ -3,14 +3,14 @@
 _name=setuptools-scm
 pkgname=python-setuptools-scm
 pkgver=10.3.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Handles managing your python package versions in scm metadata"
 arch=('any')
 url="https://github.com/pypa/setuptools-scm"
 license=('MIT')
 depends=('python-packaging' 'python-setuptools' 'python-typing_extensions' 'python-vcs-versioning>=2.5.0')
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel')
-checkdepends=('mercurial' 'python-pytest' 'python-pytest-timeout')
+checkdepends=('mercurial' 'python-pytest' 'python-pytest-timeout' 'libxml2' 'libxslt')
 source=("git+$url.git#tag=$_name-v$pkgver")
 sha256sums=('56bbd637c8ef687af7377e42bb3710575ab145701c88c074952a588d52ed9289')
 
