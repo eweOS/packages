@@ -2,7 +2,7 @@
 # Contributor: Aleksana QwQ <me@aleksana.moe>
 
 pkgname=astyle
-pkgver=3.6.28
+pkgver=3.6.29
 _sover=$pkgver
 pkgrel=1
 pkgdesc='A free, fast and small automatic formatter for C, C++, C#, and Java source code.'
@@ -11,7 +11,7 @@ url='http://astyle.sourceforge.net/'
 license=('MIT')
 depends=('llvm-libs')
 source=("https://downloads.sourceforge.net/sourceforge/astyle/${pkgname}-${pkgver}.tar.bz2")
-sha256sums=('816bbd1e3c41b0dc606ae10fdd5492253030fc5506903d61f3575bff9178b7d4')
+sha256sums=('7330b1277aaf46cafe0df7d3bf06c2a5a93adcae9db4dc3f97c9c0c9751930ae')
 
 prepare()
 {
