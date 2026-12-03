@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=mercurial
-pkgver=7.2.4
+pkgver=7.2.6
 pkgrel=1
 pkgdesc='A scalable distributed SCM tool'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -18,7 +18,7 @@ makedepends=(
 )
 backup=(etc/mercurial/hgrc)
 source=(https://www.mercurial-scm.org/release/${pkgname}-${pkgver}.tar.gz)
-sha512sums=('3875fba0dc52a80ff3dfc299be14c9e5976f7e836829d43021d08d76fac6c3971b849ead54fc0fa3a28df7181fe5edfa41e50fb93acf10bbeb4b9ba8354c6434')
+sha512sums=('1befc79d50d5ae05b969fd26fd1e76d6dd3ff205626ede2adacb65ee9a321f7cc12188ba4bcbf925cc5b5082e67bac975887109ea84d6286bcf24637cd672f7a')
 
 build() {
   cd $pkgname-$pkgver
