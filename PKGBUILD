@@ -1,7 +1,7 @@
 # Maintainer: Yao Zi <ziyao@disroot.org>
 
 pkgname=libslirp
-pkgver=4.9.7
+pkgver=4.9.8
 pkgrel=1
 pkgdesc='A general purpose TCP-IP emulator.'
 url='https://gitlab.freedesktop.org/slirp/libslirp'
@@ -11,7 +11,7 @@ depends=(glib)
 makedepends=(meson ninja linux-headers)
 provides=(libslirp.so)
 source=("https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v$pkgver/libslirp-v$pkgver.tar.gz")
-sha256sums=('d2567fa06a6357c7755d61c67293b2c0bf069b3f2173bde6b76cf768529a1938')
+sha256sums=('8e6419aba575d9b35a188ae3c1f2c4ba5140469100823561122bd890e5b94bae')
 
 build () {
 	mkdir -p build
