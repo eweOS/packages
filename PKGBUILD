@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=sdl3
-pkgver=3.4.20
+pkgver=3.4.22
 pkgrel=1
 pkgdesc="A library for portable low-level access to a video framebuffer, audio output, mouse, and keyboard (Version 3)"
 arch=('x86_64' 'aarch64' 'riscv64' 'loongarch64')
@@ -19,7 +19,7 @@ optdepends=(
   'libdecor: Wayland client decorations'
 )
 source=("https://github.com/libsdl-org/SDL/releases/download/release-${pkgver}/SDL3-${pkgver}.tar.gz")
-sha256sums=('f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f')
+sha256sums=('60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427')
 
 build() {
   cmake -S SDL3-${pkgver} -B build -G Ninja \
