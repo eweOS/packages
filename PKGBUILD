@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=woff2
-pkgver=1.0.2
-pkgrel=4
+pkgver=1.0.3
+pkgrel=1
 pkgdesc="Web Open Font Format 2 reference implementation"
 url="https://github.com/google/woff2"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -11,7 +11,7 @@ depends=(brotli)
 makedepends=(git cmake ninja)
 provides=(libwoff2{common,dec,enc}.so)
 source=("git+$url#tag=v$pkgver")
-sha512sums=('759e2345f304ea2fa463daeb8988668f0c09ef57865e178ea1dc3c7ade79bfd2b95b7dcd83a87343aa33d662f667ff71130043d786f2f390df99507e117847bc')
+sha512sums=('c726dac876309d1211ae3fa11bac03be01e340440d50b6fac25c18246a54a42a8158420c2a58776db0136a7f98c734baf6778eb4325aec2cf0bef724dc25bd0b')
 
 prepare() {
   cd woff2
