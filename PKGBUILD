@@ -3,7 +3,7 @@
 pkgbase=rust
 pkgname=(rust rust-src)
 pkgver=1.100.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Systems programming language focused on safety, speed and concurrency"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url='https://www.rust-lang.org/'
@@ -39,7 +39,7 @@ source=(https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.gz
         0003-drop-latomic-for-riscv-targets.patch
         0004-bootstrap-Change-libexec-dir.patch)  # install rust-analyzer-proc-macro-srv in /usr/lib rather than /usr/libexec
 sha256sums=('e8904548563117043c24a67c4967119b7c9ed304821988283e7681122ceec98b'
-            '9bcc8162593140ea2344a812bb53463363d1b0a194fcbbc09256eafb4a355e1c'
+            '8e75b092f5ce7193d65dce4820ba6c23700515cc97fb8c431108e4b3b4605ad1'
             'e4d1fe0eb0e1859837d577bda829b92178154dcea02b8dcc2998dc866df356e1'
             'f4ffb8f6b2b0081287bc0c7dc258bf48d061ae8f32baa6691c92d15855632f94'
             '6d4a08f1512d065e7b131a30cecb8f8c9c801e55d6dec824b12b7024bf2c6a56'
@@ -50,9 +50,11 @@ prepare() {
 }
 
 build() {
+  local COMPILERRTPATH="$(clang -print-libgcc-file-name)"
   sed config.toml.tpl \
     -e "s@%RUSTVER%@$pkgver@g" \
     -e "s@%RUSTTARGET%@$RUSTHOST@g" \
+    -e "s@%COMPILERRTPATH%@$COMPILERRTPATH@g" \
     > rustc-$pkgver-src/config.toml
 
   export LIBSSH2_SYS_USE_PKG_CONFIG=1
