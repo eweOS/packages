@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=prismlauncher
-pkgver=11.1.1
+pkgver=12.0.0
 pkgrel=1
 pkgdesc="Minecraft launcher with ability to manage multiple instances."
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -13,7 +13,7 @@ optdepends=('glfw: to use system GLFW libraries'
             'openal: to use system OpenAL libraries'
             'visualvm: Profiling support')
 source=("https://github.com/PrismLauncher/PrismLauncher/releases/download/${pkgver}/PrismLauncher-${pkgver}.tar.gz")
-sha256sums=('9ea53f93714cd2a59dc0f38153690a59a3f06f439934d1410ec364cc7f363eb5')
+sha256sums=('b6fee9f716234c5b12a328ed4bf8532263124033e5485bbab1e600beb0d78f05')
 
 prepare() {
   cd "PrismLauncher-${pkgver}"
