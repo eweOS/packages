@@ -1,4 +1,4 @@
-change-id = 144675
+change-id = 162423
 profile = "user"
 
 [llvm]
@@ -20,14 +20,16 @@ tools = [
   "rustfmt",
   "rustdoc",
   "analysis",
-  "src",
   "rust-demangler",
   "rust-analyzer-proc-macro-srv",
+  "rust-src",
 ]
 sanitizers = false
 profiler = true
 # Generating docs fails with the wasm32-* targets
 docs = false
+optimized-compiler-builtins = "%COMPILERRTPATH%"
+allocator = "system"
 
 [install]
 prefix = "/usr"
@@ -38,7 +40,6 @@ channel = "stable"
 rpath = false
 backtrace-on-ice = true
 remap-debuginfo = true
-jemalloc = false
 musl-root = "/usr"
 llvm-libunwind = "system"
 # LLVM crashes when passing an object through ThinLTO twice.  This is triggered
