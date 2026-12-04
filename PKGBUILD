@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-tornado
-pkgver=6.6.1
+pkgver=6.6.2
 pkgrel=1
 pkgdesc='open source version of the scalable, non-blocking web server and tools'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ optdepends=('python-pycurl: for tornado.curl_httpclient'
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 #checkdepends=('python-pycares' 'python-pycurl' 'python-twisted')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/tornadoweb/tornado/archive/v$pkgver.tar.gz")
-sha512sums=('3642296ba92022d87380765708a38839ec55c4042ee2b362afe685561a30f8af26cb30ce7d77a4d8bddba8bb3cee8f25c378c69a8ac133fc1a26c1c4605d45a5')
+sha512sums=('a674050dd3ce83b7d340ce3297cd48aea55c1619798abfde6431f9c2769f2aed7e28f22147e1cd77215ae33bf8d77ec9c297cdc5b11177fbc260e99b68afdb7a')
 
 export TORNADO_EXTENSION=1
 
