@@ -3,7 +3,7 @@
 
 pkgname=cmocka
 epoch=2
-pkgver=2.0.2
+pkgver=2.0.4
 pkgrel=1
 pkgdesc='Elegant unit testing framework for C with support for mock objects'
 url='https://cmocka.org/'
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=('musl')
 makedepends=('cmake' 'git')
 source=(https://cmocka.org/files/2.0/cmocka-${pkgver}.tar.xz)
-sha512sums=('d02d65f0881f18f30b9e46c325acfa349261339daa2c1bf3a4e6360976f13b31588e997415197220f6def156f77d9864994d4e3cfd09c8f16a8594d0a4789a16')
+sha512sums=('41aa9be402886145488c0dcb5465d3c0210c60a231a63bd8123e67c0aea5cb8a1a55e0fcb54f6337e6ca588b694387cd0e76996d6d9d559294b380494c7188da')
 
 prepare()
 {
