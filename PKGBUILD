@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=gtk-doc
-pkgver=1.37.0
+pkgver=1.37.1
 pkgrel=1
 pkgdesc="Documentation tool for public library API"
 url="https://www.gtk.org/gtk-doc/"
@@ -31,7 +31,7 @@ optdepends=('dblatex: PDF support')
 source=(
   "git+https://gitlab.gnome.org/GNOME/gtk-doc.git#tag=$pkgver"
 )
-sha256sums=('9d2664a07e755249d956533182fc9285a3ffa75e195f8eea89fbd20f30ff5be5')
+sha256sums=('cff162cb5f80a60f4d0c2473eb2dd0372f98f833da7d9f5a48a0833407b7bc41')
 
 build() {
   ewe-meson gtk-doc build
