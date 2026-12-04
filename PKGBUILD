@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=fcgiwrap
-pkgver=1.1.0
-pkgrel=10
+pkgver=1.1.1
+pkgrel=1
 pkgdesc='A simple server for running CGI applications over FastCGI.'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 license=('MIT')
@@ -13,7 +13,7 @@ source=(
   fcgiwrap.service
   fcgiwrap.tmpfiles
 )
-sha256sums=('4c7de0db2634c38297d5fcef61ab4a3e21856dd7247d49c33d9b19542bd1c61f'
+sha256sums=('b71f0dff6513f60ffaa8dd17f0f4f09beb815861df0a724eb03faf339c6bb387'
             '39df5838744316df0d6b233fce04dc5757f4b9e8319942ea12249bfbb4be38cf'
             'e28e199514eaa7d7c649fc8be0ecef8d56e66f2d317a14d1713dfd3805c984e2')
 
