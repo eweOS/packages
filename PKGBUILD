@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=libdeflate
-pkgver=1.26
+pkgver=1.27
 pkgrel=1
 pkgdesc='Heavily optimized library for DEFLATE/zlib/gzip compression and decompression'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ makedepends=(
 )
 provides=(libdeflate.so)
 source=(git+https://github.com/ebiggers/libdeflate.git#tag=v$pkgver)
-sha256sums=('38a3ffe3a56fba0e95138a5f57a764ffd5632c49dcd6a3515536f8a1ee907a9d')
+sha256sums=('fd183582b8eef330c811d0c4644b1f5627ecbf48253b98dd1ff9fcbdf25b3c91')
 
 build() {
   cmake -S libdeflate -B build -G Ninja \
