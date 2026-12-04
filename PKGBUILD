@@ -63,7 +63,7 @@ build() {
   export LIBGIT2_NO_VENDOR=1
 
   cd "$srcdir"/rustc-$pkgver-src
-  DESTDIR="$srcdir"/install python ./x.py install -j "$(nproc)"
+  DESTDIR="$srcdir"/install python ./x.py install -j "$JOBS"
 
   cd "$srcdir"/install
   _pick_ rust-src usr/lib/rustlib/src
