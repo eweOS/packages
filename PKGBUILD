@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=bird
-pkgver=3.4.0
+pkgver=3.4.1
 pkgrel=1
 pkgdesc='RIP, OSPF, BGP, MPLS, BFD, Babel routing daemon'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -16,7 +16,7 @@ source=(
   bird.service
   bird.tmpfiles
 )
-sha256sums=('ee8900c98de7b4da0f2b5480eb66adc3aca6961baeba4ac949481ccac3ed365f'
+sha256sums=('7f56164eead51c2d16aea85cef784376e13fb58afd167587027e91e401b38209'
             '7ddea1f507efd2d4a7ad1fea044a3122f0f798887ee9fbd1c8b5ff32fdeafb84'
             '93ccf34aa61e513f27b5287437b68a4f176dfdca9b05a05de6a15aa0dcdd6205')
 
