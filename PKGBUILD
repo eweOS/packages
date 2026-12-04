@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-setuptools-rust
-pkgver=1.13.0
+pkgver=1.14.0
 pkgrel=1
 pkgdesc="Compile and distribute Python extensions written in rust as easily as if they were written in C."
 arch=('any')
@@ -11,7 +11,7 @@ depends=('rust' 'python-setuptools' 'python-semantic-version')
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel' 'python-setuptools-scm')
 checkdepends=('python-pytest' 'python-pytest-benchmark' 'python-beautifulsoup4' 'python-lxml' 'python-cffi')
 source=("git+https://github.com/PyO3/setuptools-rust.git#tag=v$pkgver")
-sha512sums=('9bf373bd903546910bbdac5b05c6ebfc8c5ea07402d38b94d37afbcb28e9223bfc5dd4d78f251960e736205217c6c2d4b6f91d542b16dd0cdb80b51ebcd341cf')
+sha512sums=('baf667b67e3e9597e890964b491ed04e5a8e202f18c3674c5591b74c7e8bacfacc84f5253f00c82d6658b8e312d79ce0440ce7f30069bc5c9735f994d031ec89')
 
 build() {
   cd setuptools-rust
