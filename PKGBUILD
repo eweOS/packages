@@ -1,7 +1,7 @@
 # Maintainer: Weird Gumi <weirdgumi@tutamail.com>
 
 pkgname=c3fmt
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc='A customizable code formatter for the C3 language'
 arch=(x86_64 aarch64 riscv64)
@@ -15,7 +15,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   "0001-project-version.patch"
 )
-sha256sums=('a16e32e2607dfb951df5e5b8e8241f4a5c837e2f7572c52433c5361c6f29fd2a'
+sha256sums=('fed73652669416c3f05058190df600020bbcf4f94f7f2ff0a68822646078740b'
             '844eea33ed77746ab70b58a6bbecc7f4ec618c1ce8c64fc2bdfe6ceefb94e9c9')
 
 prepare() {
