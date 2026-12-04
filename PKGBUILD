@@ -2,7 +2,7 @@
 
 pkgname=python-coverage
 _pyname=coveragepy
-pkgver=7.17.5
+pkgver=7.18.0
 pkgrel=1
 pkgdesc='The code coverage tool for Python'
 url='https://coverage.readthedocs.io/'
@@ -14,7 +14,7 @@ makedepends=(python-build python-installer python-setuptools python-wheel)
 # checkdepends=(python-pytest python-pytest-xdist python-flaky python-hypothesis
 #		python-unittest-mixins python-virtualenv)
 source=("https://github.com/nedbat/coveragepy/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('0b6ccff4d6ab32c270335fb821f9dc8bc4e5e9bdc221cb99ca1e9ddba39ff284')
+sha256sums=('0d700f9563a41cacd5cea09038b0ed0feae304df99f9901736627bd6d8a1c9a8')
 
 build() {
 	cd "$_pyname-$pkgver"
