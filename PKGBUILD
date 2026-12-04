@@ -2,7 +2,7 @@
 
 _pkgname=bird
 pkgname=bird2
-pkgver=2.20.0
+pkgver=2.20.1
 pkgrel=1
 pkgdesc='RIP, OSPF, BGP, MPLS, BFD, Babel routing daemon'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -19,7 +19,7 @@ source=(
   bird.service
   bird.tmpfiles
 )
-sha256sums=('71c7ed4a04b7b8335b2e659246a32078d6c3f12249c88254e165c4033b353190'
+sha256sums=('553dca02a9b324e3787b1d71334896d7f4afe00dad4c758c401a532bb3e86be2'
             '7ddea1f507efd2d4a7ad1fea044a3122f0f798887ee9fbd1c8b5ff32fdeafb84'
             '93ccf34aa61e513f27b5287437b68a4f176dfdca9b05a05de6a15aa0dcdd6205')
 
