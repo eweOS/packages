@@ -2,7 +2,7 @@
 
 pkgbase=snowball
 pkgname=(snowball libstemmer)
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="String processing language for creating stemming algorithms"
 url="https://snowballstem.org/"
@@ -12,7 +12,7 @@ makedepends=(git)
 # 0001: downstream, allow libstemmer to be built as a shared library
 source=("git+https://github.com/snowballstem/snowball#tag=v$pkgver"
 	0001-build-Build-and-link-to-libstemmer-as-a-shared-libra.patch)
-sha256sums=('180c33c4f670b7335ae9b6a4402cc146673e06df06479ea89b01296dc7978109'
+sha256sums=('d3a7ecd49d3795899ba92577729c31de55839ec14e0428579a9639aeb6792b6e'
             '150dd51ecadfb95f8d96ea464ef6bd1f76cae07ea9d199f5137c427b3a62deb7')
 
 prepare() {
