@@ -1,25 +1,56 @@
 # Maintainer: Weird Gumi <weirdgumi@tutamail.com>
 
 pkgname=pnpm
-pkgver=11.21.0
+pkgver=12.27.0
 pkgrel=1
 pkgdesc='Fast, disk space efficient package manager'
-arch=(any)
+arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://pnpm.io
 license=(MIT)
-depends=(nodejs nodejs-nopt node-gyp semver)
-makedepends=(npm)
-source=(https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz)
-sha256sums=(87237d37eadb79dc626a0576eb3a52d23d70422c323ae5e00fc05c91f4323780)
+depends=(llvm-libs musl sh sqlite zstd)
+makedepends=(cargo git nodejs pnpm)
+# 0001: From downstream. Disable sha2/asm on aarch64; -march=armv8-a overrides sha2-asm's +crypto.
+source=(
+  $pkgname-$pkgver.tar.gz::https://github.com/pnpm/pnpm/archive/refs/tags/v$pkgver.tar.gz
+  0001-aarch64-gate-sha2-asm.patch
+)
+sha256sums=(
+  26d622784f8d8ff1441a9fc42a089b5d02c263ec65c6c430706feaa022915e17
+  8deb71512ee12c74ad5ce7944ebd3021346f5a7c7dea7bbd9c63edfc822e6a7d
+)
 
 prepare() {
-  cd package
-  rm -r artifacts dist/{node-gyp-bin,vendor}
-  rm -r dist/node_modules/{node-gyp,nopt,semver}
+  [[ $CARCH == aarch64 ]] && _patch_ $pkgname-$pkgver
+
+  cd $pkgname-$pkgver
+  rm rust-toolchain.toml
+  pnpm install --frozen-lockfile --no-runtime
+}
+
+build() {
+  cd $pkgname-$pkgver
+  local cargo_env=(
+    LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+    ZSTD_SYS_USE_PKG_CONFIG=1
+  )
+  local flag
+  [[ $CARCH == aarch64 ]] && flag=offline
+  env ${cargo_env[@]} cargo build --package $pkgname-cli --bin $pkgname --release --${flag:-frozen}
 }
 
 package() {
-  cd package
-  npm install -g --prefix "$pkgdir"/usr --install-links
+  cd $pkgname-$pkgver
   _install_license_ LICENSE
+
+  cd target/release
+  install -Dt "$pkgdir"/usr/bin $pkgname
+
+  install -Dm644 <(./pnpm completion bash) "$pkgdir"/usr/share/bash-completion/completions/$pkgname
+  install -Dm644 <(./pnpm completion fish) "$pkgdir"/usr/share/fish/vendor_completions.d/$pkgname.fish
+  install -Dm644 <(./pnpm completion zsh) "$pkgdir"/usr/share/zsh/site-functions/_$pkgname
+
+  install -Dm755 <(echo -e '#!/usr/bin/env sh\nexec /usr/bin/pnpm dlx "$@"') "$pkgdir"/usr/bin/pnpx
+
+  ln -s pnpm "$pkgdir"/usr/bin/pn
+  ln -s pnpx "$pkgdir"/usr/bin/pnx
 }
