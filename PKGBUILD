@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=libical
-pkgver=4.0.8
+pkgver=4.0.9
 pkgrel=1
 pkgdesc="Implementation of iCalendar protocols and data formats"
 url="https://github.com/libical/libical"
@@ -26,7 +26,7 @@ checkdepends=(python-gobject tzdata )
 source=(
   "git+$url#tag=v$pkgver"
 )
-sha256sums=('c487000c32aec40fbfecce318f35e719b7c42a22b4822a6a5318fb31fd72373e')
+sha256sums=('e806ce4b08d5a59dc9593cbef90ba0c9cd25bbf5d17237c28083fc004088e154')
 
 build() {
   local cmake_options=(
