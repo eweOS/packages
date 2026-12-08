@@ -1,8 +1,8 @@
 # Maintainer: Yao Zi <ziyao@disroot.org>
 
 pkgname=shellcheck
-pkgver=0.11.0
-pkgrel=3
+pkgver=0.12.0
+pkgrel=1
 pkgdesc='A static analysis tool for shell scripts'
 url='https://www.shellcheck.net/'
 arch=(x86_64 aarch64 riscv64)
@@ -11,7 +11,7 @@ depends=(musl libffi libnuma gmp)
 makedepends=(cabal ghc)
 source=("https://github.com/koalaman/shellcheck/archive/refs/tags/v$pkgver.tar.gz"
 	"cabal.project.freeze")
-sha256sums=('8b07554f92e4fbfc33f1539a1f475f21c6503ceae8f806efcc518b1f529f7102'
+sha256sums=('613e86f171ea29e9078e0503c7a97e0059fec6f9d77f10e314d7c7aea81dac2a'
             'b79c5921e9699b773af13b80b51d58f7893d0b633819f4314a5c3ad5a245adf5')
 
 prepare() {
