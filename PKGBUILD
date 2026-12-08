@@ -2,7 +2,7 @@
 # Contributor: Aleksana QwQ <me@aleksana.moe>
 
 pkgname=libksba
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 pkgdesc='Library for working with X.509 certificates, CMS data and related objects'
 url='https://www.gnupg.org/related_software/libksba/'
@@ -10,7 +10,7 @@ license=('GPL')
 arch=(x86_64 aarch64 riscv64 loongarch64)
 depends=('bash' 'libgpg-error' 'musl')
 source=("https://www.gnupg.org/ftp/gcrypt/${pkgname}/${pkgname}-${pkgver}.tar.bz2")
-sha256sums=('9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b')
+sha256sums=('c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122')
 
 build()
 {
