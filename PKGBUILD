@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=bash-completion
-pkgver=2.18.0
+pkgver=2.19.0
 pkgrel=1
 pkgdesc='Programmable completion for the bash shell'
 arch=(any)
@@ -11,7 +11,7 @@ depends=(bash)
 options=(!emptydirs !makeflags)
 source=($url/releases/download/$pkgver/$pkgname-$pkgver.tar.xz)
 validpgpkeys=(A558062B6D5DA1347CD468D52B0AE2C1B09B07CB)
-sha256sums=('88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f')
+sha256sums=('2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f')
 
 prepare() {
   cd $pkgname-$pkgver
