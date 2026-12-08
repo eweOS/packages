@@ -2,8 +2,8 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=minisign
-pkgver=0.12
-pkgrel=2
+pkgver=2.0.0
+pkgrel=1
 pkgdesc="A dead simple tool to sign files and verify digital signatures."
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://github.com/jedisct1/minisign"
@@ -11,7 +11,7 @@ license=('custom:ISC')
 depends=('libsodium')
 makedepends=('cmake')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jedisct1/minisign/archive/$pkgver.tar.gz")
-sha512sums=('fc95020fef3ae63ab974a20c39b9bf05df957c40838fceb73cb10d6cec9880d882727b6a0240b81b4a7593ff2603d4eef4b32b0857dcf5f85de5e0b7573086ed')
+sha512sums=('deea529ae9e64b0f9982ca14775773b010f05bcc359f3d42cbc0a94d8bec0b092e409ba58a6e45946643c4561954f5d142128f1d11d05245cc4656dbc77476d2')
 
 prepare()
 {
