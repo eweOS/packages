@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=xfdesktop
-pkgver=4.20.2
-pkgrel=2
+pkgver=4.20.3
+pkgrel=1
 pkgdesc="Xfce's desktop manager"
 arch=('x86_64' 'aarch64' 'riscv64' 'loongarch64')
 url="https://docs.xfce.org/xfce/xfdesktop/start"
@@ -11,7 +11,7 @@ groups=('xfce4')
 depends=('libxfce4ui' 'exo' 'thunar' 'garcon' 'hicolor-icon-theme' 'libxfce4windowing' 'gtk-layer-shell' 'libyaml')
 makedepends=('git' 'intltool' 'xfce4-dev-tools')
 source=("git+https://gitlab.xfce.org/xfce/xfdesktop.git#tag=$pkgname-$pkgver")
-sha256sums=('4ff7c3e854f694754c4464688fcb432d60229453f48819bc2ffd47d306f63290')
+sha256sums=('4103ab4d76caec03f52b4dd8c85ed95047d0b4ed8ce6d5a9a5ca0a03fb7cd017')
 
 prepare() {
   cd $pkgname
