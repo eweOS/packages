@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=librevenge
-pkgver=0.0.6
+pkgver=0.0.7
 pkgrel=1
 pkgdesc="library for REVerses ENGineered formats filters"
 arch=('x86_64' 'aarch64' 'riscv64' 'loongarch64')
@@ -11,7 +11,7 @@ license=('LGPL-2.1-or-later OR MPL-2.0' 'BSD-3-Clause')
 depends=('zlib')
 makedepends=('boost' 'cppunit' 'autoconf')
 source=(https://sourceforge.net/projects/libwpd/files/librevenge/$pkgname-$pkgver/$pkgname-$pkgver.tar.xz)
-sha256sums=('19eacf5ce55d7fe6a990a45142589cdf7da0c7b68701797f133482cb44f189fa')
+sha256sums=('8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360')
 
 prepare() {
   cd $pkgname-$pkgver
