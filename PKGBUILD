@@ -1,14 +1,14 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=xz
-pkgver=5.8.4
+pkgver=5.8.5
 pkgrel=1
 pkgdesc='Library and command line tools for XZ and LZMA compressed files'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 license=('GPL-2.0-or-later' 'GPL-3.0-or-later' 'LGPL-2.1-or-later' '0BSD')
 provides=('liblzma.so')
 source=("https://github.com/tukaani-project/xz/releases/download/v$pkgver/xz-$pkgver.tar.xz")
-sha256sums=('4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b')
+sha256sums=('753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
