@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=sdbus-cpp
-pkgver=2.3.1
+pkgver=2.4.0
 pkgrel=1
 pkgdesc='a high-level C++ D-Bus library designed to provide expressive, easy-to-use API'
 url="https://github.com/Kistler-Group/$pkgname"
@@ -11,7 +11,7 @@ depends=(expat basu)
 makedepends=(cmake)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('3a289eded586c26d06c1387de72c7bf7c809527a70d51ba6401fe61059b19626')
+sha256sums=('83aa631f6a51646ef3e7b12bb0d2705ae2059ae96c593d493621f27da46338ec')
 
 build() {
   cmake -B build -S "$_archive" \
