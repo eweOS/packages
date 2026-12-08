@@ -1,7 +1,7 @@
 # Maintainer: Weird Gumi <weirdgumi@tutamail.com>
 
 pkgname=llhttp
-pkgver=9.4.4
+pkgver=9.5.0
 pkgrel=1
 pkgdesc='Port of http_parser to llparse'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -10,7 +10,7 @@ license=(MIT)
 depends=(musl)
 makedepends=(cmake npm)
 source=($pkgname-$pkgver.tar.gz::https://github.com/nodejs/$pkgname/archive/refs/tags/v$pkgver.tar.gz)
-sha256sums=('530bbf6e9fa880e66decde9272bb3bd1045a09ba5a3f185561b21fa05f51f170')
+sha256sums=('ad335f5cad017e78d454cead4c9ad05c191cdfb6448c6516426819b6810430df')
 
 prepare() {
   cd $pkgname-$pkgver
