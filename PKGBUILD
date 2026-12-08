@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=mpg123
-pkgver=1.33.7
+pkgver=1.34.1
 pkgrel=1
 pkgdesc='Console based real time MPEG Audio Player for Layer 1, 2 and 3'
 url='https://mpg123.de/'
@@ -16,7 +16,7 @@ optdepends=(
 )
 provides=(lib{mpg,out,syn}123.so)
 source=(https://downloads.sourceforge.net/sourceforge/mpg123/mpg123-${pkgver}.tar.bz2)
-sha512sums=('694743802bb7be0f4a39bf62e681ae0bfed769cb87dc6c5b6fb5f9245966631efb5c5b9bd58588f7af55ced5d020f97c8a54993e71b5295bc45ebd152473f40e')
+sha512sums=('d821f0ee0954ef2ad0d0d275b738fb61b7a3f3d53727ac0f372633ef685c1e6d01cf30289faa5073d8ca2762a3a2b3e6ee3b783aa3a975ad72e88dfbff0fc475')
 
 build() {
   cd mpg123-${pkgver}
