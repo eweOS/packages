@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=pangomm
-pkgver=2.56.1
-pkgrel=2
+pkgver=2.58.0
+pkgrel=1
 pkgdesc="C++ bindings for Pango"
 url="https://www.gtkmm.org/"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -11,7 +11,7 @@ depends=(pango glibmm cairomm)
 makedepends=(meson mm-common perl-xml-parser)
 options=(!emptydirs)
 source=("https://gitlab.gnome.org/GNOME/pangomm/-/archive/$pkgver/$pkgname-$pkgver.tar.bz2")
-sha256sums=('ea17c9b51740a9d909eb875e4ca19a08c6b167615571d69b8ba43ebded1621f8')
+sha256sums=('07e438ff25ef00b1dfce3e261a34e3966f5eecfbb68dc957b2dee56ba2b94f41')
 
 build() {
   ewe-meson $pkgname-$pkgver build \
