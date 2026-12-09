@@ -2,16 +2,24 @@
 
 pkgbase=librime
 pkgname=($pkgbase $pkgbase-doc)
-pkgver=1.17.0
-pkgrel=2
+pkgver=1.18.0
+pkgrel=1
 pkgdesc='Rime Input Method Engine'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://rime.im
 license=(BSD-3-Clause)
 depends=(boost-libs leveldb libmarisa llvm-libs musl opencc yaml-cpp)
 makedepends=(cmake boost doxygen googletest ninja)
-source=($pkgbase-$pkgver.tar.gz::https://github.com/rime/$pkgbase/archive/refs/tags/$pkgver.tar.gz)
-sha256sums=(a60274da5d8b8a7187e6c7e9ba5023334ed7bdd182535e93c4e96de8cf188377)
+# 0001: Backport, fix no_logging build
+# https://github.com/rime/librime/commit/1e3ac195f8dce10dd33a8e305f414a1c11b68d44
+source=($pkgbase-$pkgver.tar.gz::https://github.com/rime/$pkgbase/archive/refs/tags/$pkgver.tar.gz
+  0001-fix-no-logging-build.patch)
+sha256sums=('5768b3ac14b9b033891771d48d78fdb399860672cb864a937c5a1050068ab72c'
+            '8fcc77c52b4106c40cbdf1e0925e73152ea51dc20cf0de1300b55b33a870e961')
+
+prepare() {
+  _patch_ $pkgbase-$pkgver
+}
 
 build() {
   local cmake_vars=(
