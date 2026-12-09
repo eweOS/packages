@@ -1,0 +1,12 @@
+diff --git a/src/rime/candidate.h b/src/rime/candidate.h
+index 2c17f0f..3e6b2aa 100644
+--- a/src/rime/candidate.h
++++ b/src/rime/candidate.h
+@@ -8,6 +8,7 @@
+ #define RIME_CANDIDATE_H_
+ 
+ #include <rime/common.h>
++#include <rime_api.h>
+ 
+ namespace rime {
+ 
