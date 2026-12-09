@@ -2,13 +2,14 @@
 
 pkgname=weston
 pkgver=16.0.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Reference implementation of a Wayland compositor'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url='https://wayland.freedesktop.org/'
 license=('MIT')
+# pango: headless backend
 depends=('musl' 'wayland' 'libxkbcommon' 'libinput' 'pixman'
-  'libdrm' 'cairo' 'libpng' 'mesa' 'dbus' 'pam' 'seatd' 'libdisplay-info'
+  'libdrm' 'cairo' 'pango' 'libpng' 'mesa' 'dbus' 'pam' 'seatd' 'libdisplay-info'
   'lcms2' 'libjpeg-turbo' 'libwebp')
 makedepends=(
   'wayland-protocols' 'meson' 'ninja' 'linux-headers' 'neatvnc' 'lua54'
