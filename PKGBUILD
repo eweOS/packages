@@ -3,7 +3,7 @@
 pkgbase=wxwidgets
 pkgname=(wxwidgets-gtk3)	# TODO: package the QT variant
 pkgver=3.2.12
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-Platform C++ GUI Library'
 url='Cross-Platform'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -25,6 +25,7 @@ prepare() {
 }
 
 build() {
+	# CMake 4.5's GLU target links OpenGL::GL, absent on EGL-only systems.
 	# TODO: Enable Webview
 	#	Enable spellcheck (require gspell)
 	cmake -S "$_srcdir" -B build -G Ninja \
@@ -37,11 +38,16 @@ build() {
 		-DOPENGL_USE_OPENGL=ON		\
 		-DwxUSE_SYS_LIBS=ON		\
 		-DwxUSE_SPELLCHECK=OFF		\
-		-DwxUSE_NANOSVG="sys"
+		-DwxUSE_NANOSVG="sys"		\
+		-DOPENGL_glu_LIBRARY=FALSE
 	cmake --build build
 }
 
 package_wxwidgets-gtk3() {
 	DESTDIR="$pkgdir" cmake --install build
 	_install_license_ "$_srcdir"/docs/licence.txt
+
+	# CMake's symlink helper embeds DESTDIR in the link target.
+	ln -sfn "../lib/wx/config/gtk3-unicode-${pkgver%.*}" "$pkgdir/usr/bin/wx-config"
+	ln -sfn "wxrc-${pkgver%.*}" "$pkgdir/usr/bin/wxrc"
 }
