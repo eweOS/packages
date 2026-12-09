@@ -3,7 +3,7 @@
 
 pkgname=(go go-doc)
 epoch=2
-pkgver=1.27.4
+pkgver=1.27.5
 pkgrel=1
 pkgdesc='Core compiler tools for the Go programming language'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ replaces=(go-pie)
 provides=(go-pie)
 options=(!strip staticlibs)
 source=("https://go.dev/dl/go${pkgver}.src.tar.gz")
-sha256sums=('73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099')
+sha256sums=('72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779')
 
 build()
 {
