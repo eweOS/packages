@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=dbus
-pkgver=1.16.4
+pkgver=1.16.6
 pkgrel=1
 pkgdesc="Freedesktop.org message bus system"
 url="https://wiki.freedesktop.org/www/Software/dbus/"
@@ -22,7 +22,7 @@ provides=(
   libdbus
   libdbus-1.so
 )
-sha256sums=('6ad2d06177510f9294fd3f442a141433c5316d0d0ed7033a2bd7ae90e55e1dac'
+sha256sums=('823963ad1c6ba0b43e1c239aa2c9d548048a0dc03f9baeb166ecbe1cdf84f7b3'
             '5d134f6d22600337e0b577c53213d6dc9dddd83de8dcd17f8c56f632f76ed654'
             '89637ed2fef64e5f0fd67f297828242ec0d24e70468fd308c3c475f219bc815d'
             'da9ac8ffa3d3e063bce04332b58215e3741f4be4040307d0317a3ba775d3d68a'
