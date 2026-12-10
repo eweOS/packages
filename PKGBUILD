@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=dropbear
-pkgver=2026.94
+pkgver=2026.95
 pkgrel=1
 pkgdesc='Lightweight SSH server'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ source=(
   https://github.com/mkj/${pkgname}/archive/refs/tags/DROPBEAR_${pkgver}.tar.gz
   dropbear.service
 )
-sha256sums=('827d3f6e510e7554ee18d5c6a00dfee1a6a555559495e65e2e8f8d41c79eed84'
+sha256sums=('cf7de5b2e250a95046db6b2881a4220db7ca574bce2a9f8224dbcea79bec304b'
             '145096d0d66a61b42c656cc555bc256ebae0a71f4558278d4054911e59f57c87')
 
 build()
