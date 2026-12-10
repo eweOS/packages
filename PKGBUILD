@@ -2,12 +2,12 @@
 
 pkgname=atuin
 pkgver=18.25.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Magical shell history"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://atuin.sh"
 license=(MIT)
-depends=(musl llvm-libs sqlite openssl)
+depends=(musl llvm-libs sqlite openssl zstd)
 checkdepends=(git tzdata)
 makedepends=(rust)
 optdepends=('blesh: bash integration')
@@ -21,7 +21,9 @@ prepare() {
 
 build() {
   cd $pkgname-$pkgver
-  LIBSQLITE3_SYS_USE_PKG_CONFIG=1 cargo build --release --frozen
+  export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+  export ZSTD_SYS_USE_PKG_CONFIG=1
+  cargo build --release --frozen
   mkdir completions/
   for sh in bash fish zsh; do
     target/release/$pkgname gen-completions -s $sh -o completions/
@@ -30,9 +32,12 @@ build() {
 
 check() {
   cd $pkgname-$pkgver
+  export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+  export ZSTD_SYS_USE_PKG_CONFIG=1
+
   # Sync tests need a deployed server.
   # Limit parallelism: the capture-lock test uses 200 ms timeouts.
-  LIBSQLITE3_SYS_USE_PKG_CONFIG=1 cargo test --frozen --lib -- --test-threads=4
+  cargo test --frozen --lib -- --test-threads=4
 }
 
 package() {
