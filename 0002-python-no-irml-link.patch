@@ -1,0 +1,12 @@
+diff --git a/python/setup.py b/python/setup.py
+--- a/python/setup.py
++++ b/python/setup.py
+@@ -64,7 +64,6 @@ _tbb = Extension("tbb._api", ["tbb/api.i"],
+         extra_compile_args=compile_flags + tbb_flag,
+         extra_link_args=tbb_flag,
+-        libraries   =([tbb_lib_name] if not use_compiler_tbb else []) +
+-                     (['irml'] if platform.system() == "Linux" else []),
++        libraries   =([tbb_lib_name] if not use_compiler_tbb else []),
+         library_dirs=[ rundir,                                              # for custom-builds
+                        os.path.join(tbb_root, 'lib', 'intel64', 'gcc4.8'),  # for Linux
+                        os.path.join(tbb_root, 'lib'),                       # for MacOS
