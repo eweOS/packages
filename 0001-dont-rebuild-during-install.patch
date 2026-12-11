@@ -1,0 +1,11 @@
+--- a/Makefile
++++ b/Makefile
+@@ -174,7 +174,7 @@
+ 
+ # Default install: 28 standalone per-tool binaries, with the setuid layout and
+ # the bin/sbin split the upstream package uses. Only $(SETUID_TOOLS) are setuid.
+-install: build
++install:
+ 	@for tool in $(SETUID_TOOLS); do \
+ 		install -Dm4755 target/release/$$tool $(DESTDIR)$(BINDIR)/$$tool || exit 1; \
+ 	done
