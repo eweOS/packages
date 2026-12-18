@@ -1,17 +1,17 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-snowballstemmer
-pkgver=3.1.1
+pkgver=3.2.1
 pkgrel=1
 arch=('any')
 pkgdesc="Snowball stemming library collection for Python"
 url='https://snowballstem.org'
-license=('BSD')
+license=('BSD-3-Clause')
 depends=('python')
 optdepends=('python-pystemmer: for improved performance')
 makedepends=('python-setuptools')
 source=("https://pypi.python.org/packages/source/s/snowballstemmer/snowballstemmer-$pkgver.tar.gz")
-sha512sums=('a36320c5c21b91137b6924025edac292891d3141a12cfe84fb1ee44f19980eeb35494bebf6c8cb9879c9633e06e27aa73f850157fbc074e926713ad47368b269')
+sha512sums=('e492ea5e800775e492e66b45ef1080db025db72eff149001023842e56297b317f6430ac9f7fcd9e5c24a5d966cd890c009c764d4c5b48837526ee866a9f0ab92')
 
 build() {
   cd "$srcdir"/snowballstemmer-$pkgver
