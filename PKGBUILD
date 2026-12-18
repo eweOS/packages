@@ -2,7 +2,7 @@
 
 _name=urllib3
 pkgname=python-urllib3
-pkgver=2.8.0
+pkgver=2.8.1
 pkgrel=1
 pkgdesc="HTTP library with thread-safe connection pooling and file post support"
 arch=("any")
@@ -17,7 +17,7 @@ makedepends=(
   'python-wheel'
 )
 source=("https://github.com/urllib3/urllib3/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha512sums=('cc263e675c3409a4d474b1f618669435479ea819824d1971b8583892dbf27cf2ee4ba21acf23a1762134c6e7fd35a99697e063e4625a86e0879da4cb643739cc')
+sha512sums=('a4e17531fb963498ac34292ee3ae121db7ac54c115026b3fdd89ccadce13de51bf768983d3d360a943b97b127081e90783c0d41f4bd88c7fd29f52ff27a06f9d')
 
 
 build() {
