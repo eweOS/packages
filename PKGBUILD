@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-typeguard
-pkgver=4.6.1
+pkgver=4.7.0
 pkgrel=1
 pkgdesc="Run-time type checker for Python"
 url="https://github.com/agronholm/typeguard"
@@ -11,7 +11,7 @@ depends=('python-typing_extensions')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools-scm' 'python-wheel')
 checkdepends=('python-pytest')
 source=("git+https://github.com/agronholm/typeguard.git#tag=$pkgver")
-sha256sums=('ab691c80eb33e1118d8db5405a9f8ff54aa0f8d508ce43145e6e30630bb22e61')
+sha256sums=('b399116e1172431f323e4cf362f800e19a4afe317434509a8c5ab1a1130765d8')
 
 build() {
   cd typeguard
