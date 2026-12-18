@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-dbusmock
-pkgver=0.38.2
+pkgver=0.39.0
 pkgrel=1
 pkgdesc="Mock D-Bus objects for tests"
 url="https://github.com/martinpitt/python-dbusmock"
@@ -20,7 +20,7 @@ makedepends=(
   python-wheel
 )
 source=("git+https://github.com/martinpitt/python-dbusmock#tag=$pkgver")
-sha256sums=('73d237f3068b7771cda712852f7bb56a9531ac7973bc5c4408539700a1d11912')
+sha256sums=('322a4c4ed18afaf2ba360cff75177c10d737249c86382420846c7afcef4725a9')
 
 build() {
   cd $pkgname
