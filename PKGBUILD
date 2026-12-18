@@ -2,7 +2,7 @@
 
 _name=charset_normalizer
 pkgname=python-charset-normalizer
-pkgver=3.5.1
+pkgver=3.5.3
 pkgrel=1
 pkgdesc='Encoding and language detection alternative to chardet'
 arch=(any)
@@ -20,7 +20,7 @@ checkdepends=(
   python-pytest
 )
 source=("git+$url.git#tag=$pkgver")
-sha256sums=('4846e586d01120fcea41d4a60b8d287d28e59b3060f46476f6844b83b3eb86cf')
+sha256sums=('162dd3740a109949bc197b4b89fd37724565257c7f5bd2a6043b90d4d1658c02')
 
 build() {
   cd $_name
@@ -36,10 +36,5 @@ check() {
 package() {
   cd $_name
   python -m installer --destdir="$pkgdir" dist/*.whl
-
-  # Symlink license file
-  local site_packages=$(python -c "import site; print(site.getsitepackages()[0])")
-  install -d "$pkgdir"/usr/share/licenses/$pkgname
-  ln -s "$site_packages"/$_name-$pkgver.dist-info/LICENSE \
-    "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+  _install_license_ LICENSE
 }
