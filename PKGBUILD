@@ -1,7 +1,7 @@
 # Maintainer: Yao Zi <ziyao@disroot.org>
 
 pkgname=acpica
-pkgver=20260930
+pkgver=20261217
 _ver_y=${pkgver:0:4}
 _ver_m=${pkgver:4:2}
 _ver_d=${pkgver:6:2}
@@ -13,7 +13,7 @@ arch=(x86_64 aarch64 riscv64 loongarch64)
 license=(GPL-2.0-only)
 depends=(musl)
 source=("https://github.com/acpica/acpica/archive/refs/tags/$_ver.tar.gz")
-sha256sums=('feddab0f42f1e01afa3b8ec04f3aaef5e61e891225b8dc8776953ca9f3df1449')
+sha256sums=('6c448eb13612a3bceba017021f2da88fea0de1323a072f91295b4f339ed30e5a')
 _dirname="acpica-$_ver"
 
 build() {
