@@ -4,17 +4,28 @@
 # Contributor: Manolis Tzanidakis
 
 pkgname=perl-timedate
-pkgver=2.35
-pkgrel=2
+pkgver=2.38
+pkgrel=1
 pkgdesc="Date formating subroutines"
 arch=('any')
-license=('PerlArtistic')
+license=('GPL-1.0-or-later' 'Artistic-1.0-Perl')
 url="https://search.cpan.org/dist/TimeDate/"
 depends=('perl')
+checkdepends=('tzdata')
 provides=('timedate')
 options=('!emptydirs')
-source=("https://www.cpan.org/authors/id/A/AT/ATOOMIC/TimeDate-$pkgver.tar.gz")
-sha512sums=('8c508a958e7ce98638ba9d16606b9b769da822ee61e7b8d8143e0ff5a45edb6b60710e826046510c966ecf5d3bf28f003dcf38a0b94f7319ba46c80c6e889f87')
+# 0001: Backport, use an explicit EST5EDT rule so musl reads January as EST
+# https://github.com/cpan-authors/TimeDate/pull/177
+source=(
+  "https://www.cpan.org/authors/id/A/AT/ATOOMIC/TimeDate-$pkgver.tar.gz"
+  "0001-use-explicit-EST5EDT-rule.patch"
+)
+sha512sums=('b7eddf2fbefa4817e2b33be29b91529e2191cee413f0649a65afac10cd5d1cbdc9e04095c95eb9906903feb8d2185ec09a36155a41731f9b6c1cf37e9f8a729a'
+            '7ed57215dc5de2cc24effd5fdfe2f354b24feb24cd27355a24075f0bdccceba324678f1c89feafcf9bba79a27398fb796b16787b68e8b8d8e2332062b272ebc5')
+
+prepare() {
+  _patch_ "TimeDate-$pkgver"
+}
 
 build() {
   cd TimeDate-$pkgver
