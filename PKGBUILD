@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-tqdm
-pkgver=4.70.1
+pkgver=4.70.2
 pkgrel=1
 pkgdesc='Fast, Extensible Progress Meter'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python')
 optdepends=('python-requests: telegram')
 makedepends=('git' 'python-setuptools-scm' 'python-build' 'python-installer' 'python-wheel' 'python-toml')
 source=("git+https://github.com/tqdm/tqdm.git#tag=v${pkgver}")
-sha512sums=('1eb2fbe475c6d619ce4231e53ef3eb52762a5aab1a3c820f7fb22b119ff9ba1283e73f9402770cdb90e1ec29a441d90a52f42655494d43ac83c0d42e700fba15')
+sha512sums=('40ba9a8054004b8bd201bbcf7875a800ed8c1335389011fc0ef41a3df02483789e80e62925d4a839ebba17322a7f96d04399e6729a052e520df4a6710e00df9c')
 
 build() {
   cd tqdm
