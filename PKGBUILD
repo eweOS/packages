@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-pytz
-pkgver=2026.1
+pkgver=2026.6
 pkgrel=1
 arch=('any')
 url="https://pypi.python.org/pypi/pytz"
@@ -11,8 +11,8 @@ depends=('python' 'tzdata')
 makedepends=('python' 'python-setuptools')
 source=("https://pypi.io/packages/source/p/pytz/pytz-${pkgver}.tar.gz"
         "0001-Use-the-system-zoneinfo-from-the-tzdata-package.patch")
-sha512sums=('2e8a8a55185cd54b286fed40034c8c7e0de6ba9f37828b225e107b8553a3f3863b9cb34001c9793ab194c2d34172689139e3137f31cec0b8d0be8deaa800d451'
-            '3cbd497313c3049a2ae04298118aefb6dfa9ec4626078c665c95c13a78ae944b33a68813aea0c53b02b0532b64221cca4a0cd2153bd91b3760916bc3c0f6df8f')
+sha512sums=('44e6453347143661842b605a3a02a08d007d40c1f749406d973ff919927c267de20bad69acfe558aa795f7e26eee628423533204f320b570cc535acfe32e6df5'
+            '31df3082fb0ac1a17b26b190bf04ff95247ba253b69fe1be7a298fa2fe88d75a530d5aa61450696df05b0416f7371cae90fb0b283c31cc3ee18d361f0cbe5374')
 
 prepare() {
     cd pytz-$pkgver
