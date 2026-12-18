@@ -2,8 +2,8 @@
 
 pkgbase=mtr
 pkgname=(mtr mtr-gtk)
-pkgver=0.96
-pkgrel=2
+pkgver=0.97
+pkgrel=1
 pkgdesc='Combines the functionality of traceroute and ping into one tool'
 url='https://www.bitwizard.nl/mtr/'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ source=(
   https://github.com/traviscross/mtr/archive/v${pkgver}/${pkgbase}-${pkgver}.tar.gz
   mtr.install
 )
-sha256sums=('73e6aef3fb6c8b482acb5b5e2b8fa7794045c4f2420276f035ce76c5beae632d'
+sha256sums=('ac613e53c982300f3c6c1111be0e07e27271a7fec8a15d37f1c32a7a8c365d75'
             '881705988d847a51d80464ba8575420da19a97c8272e7d59349c40e623f25e65')
 install=mtr.install
 
@@ -30,6 +30,9 @@ prepare()
 
 build()
 {
+  # musl does not define _XOPEN_SOURCE from _GNU_SOURCE; ncursesw needs it for addwstr.
+  export CPPFLAGS="${CPPFLAGS:+$CPPFLAGS }-D_XOPEN_SOURCE=700"
+
   for variant in "${pkgname[@]}"; do
     if [ "$variant" == "mtr-gtk" ]; then
       without_gtk3="--with-gtk"
