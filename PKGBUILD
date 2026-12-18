@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-pyparsing
-pkgver=3.3.3
+pkgver=3.3.4
 pkgrel=1
 pkgdesc='General parsing module for Python'
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('python-build' 'python-installer' 'python-flit-core')
 optdepends=('python-railroad-diagrams: for generating Railroad Diagrams'
             'python-jinja: for generating Railroad Diagrams')
 source=("https://github.com/pyparsing/pyparsing/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha512sums=('286bc52c3914ca874d3aab32db3505fc152b1511f1779a49fc00958a3d7ab6320d777857a8df4e4f55bfdc177e55779548e909722fe52ab1660eca02785f57fd')
+sha512sums=('ec8db153d5f782c7616b35a150b8b30c8ad93c2f8daf12ef584b73e43d0c7e819979290840b04e711e22b937f5860da37742e24e81291d6f55c4bbeca09f228c')
 
 build() {
   cd pyparsing-$pkgver
