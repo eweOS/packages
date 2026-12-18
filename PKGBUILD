@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=mpc
-pkgver=0.35
-pkgrel=3
+pkgver=0.36
+pkgrel=1
 pkgdesc="Minimalist command line interface to MPD"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://www.musicpd.org/clients/mpc/"
@@ -13,7 +13,7 @@ makedepends=(
   rsync
 )
 source=("https://www.musicpd.org/download/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.xz")
-sha512sums=('be7ec268432eb8e34092d025e6a40379e83d54e5f87943beeb87ed8fe9db4c5c8261b09cc3230ada28300151382f97b1c2da45f54e8aad68af9946f484d0b28b')
+sha512sums=('1af77ab96c25e7f69afee544d4525d827faf6c67eb893132e0e1875dba999d34b8a5dfbb68efe29a8922ac83061aaaccf84bdd6da07ef3498e2965df0fb1580f')
 
 build() {
   ewe-meson build "$pkgname-$pkgver" -D documentation=disabled
