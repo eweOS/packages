@@ -1,20 +1,20 @@
 # Maintainer: Yao Zi <ziyao@disroot.org>
 
 pkgname=kicad-library
-pkgver=10.0.6
+pkgver=10.0.9
 pkgrel=1
 pkgdesc='Symbol, footprint and template library for KiCAD'
 url='https://gitlab.com/kicad/libraries'
 arch=(x86_64 aarch64 riscv64 loongarch64)
-license=("CC-BY-SA-4.0 WITH KiCAD-libraries-exception")
+license=("CC-BY-SA-4.0 WITH KiCad-libraries-exception")
 makedepends=(cmake python)
 source=("https://gitlab.com/kicad/libraries/kicad-symbols/-/archive/$pkgver/kicad-symbols-$pkgver.tar.gz"
 	"https://gitlab.com/kicad/libraries/kicad-footprints/-/archive/$pkgver/kicad-footprints-$pkgver.tar.gz"
 	"https://gitlab.com/kicad/libraries/kicad-templates/-/archive/$pkgver/kicad-templates-$pkgver.tar.gz")
 options=(!strip) # This contains data only.
-sha256sums=('5587f5cb4a779d287e49c4ba069a6b42c27b55cbe4c5b6241e39d91878abe571'
-            '17827af73192ae17b479d4c502b6f569d03ed855b9d3c0b9b133b8cf1b8d3e22'
-            '18b4e3f2ed781383179c1b15a82c94e5176dc825e1c646f84e89ed50e835063b')
+sha256sums=('a3388fa53de46218ef30f793f03fa06f459b5e474999d4dcb534c70ca23b23c4'
+            '5ac3610ab9474c6409e63a2c235fcc7028c104213c0b77a74315497c96775635'
+            'f10dc0ad30071491b9459f0868ec5a628a410489c29f991823d8c63d4a3874ff')
 
 build() {
 	for d in symbols footprints templates; do
