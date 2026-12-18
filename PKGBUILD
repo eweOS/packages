@@ -2,7 +2,7 @@
 
 _name=pip
 pkgname=python-$_name
-pkgver=26.2.2
+pkgver=26.3.1
 pkgrel=1
 pkgdesc="The PyPA recommended tool for installing Python packages"
 url="https://pip.pypa.io/"
@@ -39,7 +39,7 @@ makedepends=(
 #  subversion
 #)
 source=(https://github.com/pypa/$_name/archive/$pkgver/$_name-$pkgver.tar.gz)
-sha512sums=('b24050ef68595b4b1566614bb37908102b3ebaea5fefb33cbb30fde273c210750895a053ff58294f32450a6d09e4c92e555895362ced742a63cfea5720f2ea08')
+sha512sums=('a7d08f9c7cf23babc20bf8c0d8c03ddadeaba96e4eb29809989ac44444274e5b3c8b42f0c6e4fba1600675ec457261ebb714259febfec3a3e5437cb8cc5b307c')
 
 prepare() {
   # pip is moving towards a separate sphinx config without towncrier https://github.com/pypa/pip/issues/12881
