@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=ncmpc
-pkgver=0.55
+pkgver=0.56
 pkgrel=1
 pkgdesc="Fully featured MPD client which runs in a terminal"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -18,11 +18,12 @@ makedepends=(
   ncurses
 )
 optdepends=(
+  'python: for lyrics scripts'
   'python-beautifulsoup4: for lyrics scripts'
   'python-requests: for lyrics scripts'
 )
 source=("https://www.musicpd.org/download/$pkgname/${pkgver%%.*}/$pkgname-$pkgver.tar.xz")
-sha512sums=('ef9e37d4b12cecb52b049020549e32e5354f25b030657f633fc242737ad6972f198a1c5d4fddae8c605f5c2b437210c6c524beddffb5ee0b9fd4976da66dc504')
+sha512sums=('3b72f74b20568641abd4918376e952ab2cd9ea138d958157fc487393a49306c0ba5d9beff21421ce4fdf6bf176a4cdaf1acc0c98ab02c503fce81f04c8b704f2')
 
 build() {
   # musl does not provide the C23 c8rtomb/mbrtoc8 functions required by the
