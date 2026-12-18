@@ -3,18 +3,18 @@
 # Contributor: dorphell <dorphell@archlinux.org>
 
 pkgname=w3m
-_pkgver=0.5.3+git20220429
+_pkgver=0.5.3+git20230121
 pkgver=${_pkgver/+git/_}
-pkgrel=4
+pkgrel=1
 pkgdesc='Text-based Web browser & gopher browser, as well as pager'
 url='https://github.com/tats/w3m'
 license=('MIT')
 arch=(x86_64 aarch64 riscv64 loongarch64)
 makedepends=('git') # also add imlib2 when available
 #optdepends=('imlib2: for graphics support')
-depends=('openssl' 'gc' 'ncurses')
+depends=('openssl' 'gc' 'ncurses' 'perl')
 source=($pkgname-$pkgver.tar.gz::"https://github.com/tats/w3m/archive/v$_pkgver.tar.gz")
-sha256sums=('6d76fcccb7c94658f2753f0777f69283d5cb447004a0d0d3087c1d873edc0af3')
+sha256sums=('fdc7d55d3c0104db26aa9759db34f37e5eee03f44c868796e3bbfb8935c96e39')
 
 build()
 {
