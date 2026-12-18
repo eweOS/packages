@@ -1,8 +1,8 @@
 # Maintainer: Eric Long <i@hack3r.moe>
 
 pkgname=ripgrep
-pkgver=15.2.0
-pkgrel=3
+pkgver=16.0.0
+pkgrel=1
 pkgdesc='Recursively searches directories for a regex pattern while respecting your gitignore'
 url=https://github.com/BurntSushi/ripgrep
 license=('MIT OR Unlicense')
@@ -13,7 +13,7 @@ depends=(musl mimalloc llvm-libs pcre2)
 #	takes jemalloc as backend.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz"
         no-jemalloc.patch)
-sha256sums=('7605249d3eb0d5f170e3414498e3344e26b1e7a147aec518b57090b80036a562'
+sha256sums=('17e7a1a0db80ed9618a0963c7ae4aecb8fce25c70cf7ebed514daf2b38a0d153'
             'bfa2ec9ef8b41f9ee901b7a4e6b2963c4cda205f4c203528aeec3595942ae8eb')
 
 prepare() {
