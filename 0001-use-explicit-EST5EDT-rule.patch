@@ -1,0 +1,43 @@
+diff --git a/t/epoch-zero.t b/t/epoch-zero.t
+index 32bdea2..080809e 100644
+--- a/t/epoch-zero.t
++++ b/t/epoch-zero.t
+@@ -17,7 +17,8 @@ use Date::Format qw(time2str);
+ my $has_tzset = eval { POSIX::tzset(); 1 };
+ SKIP: {
+     skip 'POSIX::tzset is not available on this host', 2 unless $has_tzset;
+-    local $ENV{TZ} = 'EST5EDT';
++    # Explicit US rules: musl with no zoneinfo reads a bare EST5EDT as EDT all year.
++    local $ENV{TZ} = 'EST5EDT,M3.2.0,M11.1.0';
+     POSIX::tzset();
+     is(tz_local_offset(0), -5 * 3600, 'tz_local_offset at epoch 0 is the January offset');
+     is(tz2zone(undef, 0), 'EST', 'tz2zone at epoch 0 is the January name');
+diff --git a/t/tz-restore.t b/t/tz-restore.t
+index b235617..f29421b 100644
+--- a/t/tz-restore.t
++++ b/t/tz-restore.t
+@@ -11,6 +11,14 @@ plan skip_all => 'POSIX::tzset not available' unless eval { POSIX::tzset(); 1 };
+ 
+ my $t = 1_700_000_000;    # 2023-11-14 22:13:20 UTC
+ 
++# A host without zoneinfo data (e.g. Alpine with no tzdata) resolves no IANA zone.
++# Probed before the failure tests, so the final lookup below measures the
++# post-failure state independently of this capability check.
++my $has_iana = do {
++    my $off = tz_offset('America/Chicago', $t);
++    defined $off && $off == -6 * 3600;
++};
++
+ {
+     local $ENV{TZ} = 'Europe/Paris';
+     POSIX::tzset();
+@@ -52,7 +60,8 @@ my $t = 1_700_000_000;    # 2023-11-14 22:13:20 UTC
+     ok(!exists $ENV{TZ}, 'TZ stays unset after a die inside the lookup');
+ }
+ 
+-{
++SKIP: {
++    skip 'IANA time zones are not available on this host', 2 unless $has_iana;
+     local $ENV{TZ} = 'Europe/Paris';
+     POSIX::tzset();
+     is(tz_offset('America/Chicago', $t), -6 * 3600, 'lookup still works after the failures');
