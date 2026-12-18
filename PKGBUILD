@@ -1,35 +1,34 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=python-babel
-pkgver=2.18.0
+pkgver=2.19.0
 # See the number here
-# https://github.com/python-babel/babel/blob/master/scripts/download_import_cldr.py#L13
-_core=45
-pkgrel=2
+# https://github.com/python-babel/babel/blob/master/scripts/download_import_cldr.py
+_cldr=49
+pkgrel=1
 pkgdesc="A collection of tools for internationalizing Python applications"
 url="http://babel.pocoo.org/"
-license=("BSD")
+license=('BSD-3-Clause')
 arch=('any')
-depends=('python' 'python-pytz')
-makedepends=('python-setuptools')
+depends=('python')
+makedepends=('python-build' 'python-hatchling' 'python-installer' 'python-wheel')
 checkdepends=('python-pytest' 'python-freezegun')
-noextract=("cldr-core-$_core.zip")
+noextract=("cldr-common-$_cldr.zip" "cldr-exemplars-delta-$_cldr.zip")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/python-babel/babel/archive/v$pkgver.tar.gz"
-        "cldr-core-$_core.zip::http://unicode.org/Public/cldr/$_core/core.zip"
-        "cldr-common-$_core.0.zip::http://unicode.org/Public/cldr/$_core/cldr-common-$_core.0.zip")
-sha256sums=('e3afb21416ea7694744c1a18ad47db64257fb717ebca2d96b920d1ec5767e925'
-            '03b6782ec5fc623f85eb54aa7e12555667a015a3b96a6e8f973418c0a894a21f'
-            '03b6782ec5fc623f85eb54aa7e12555667a015a3b96a6e8f973418c0a894a21f')
+        "cldr-common-$_cldr.zip::https://unicode.org/Public/cldr/$_cldr/cldr-common-$_cldr.zip"
+        "cldr-exemplars-delta-$_cldr.zip::https://unicode.org/Public/cldr/$_cldr/cldr-exemplars-delta-$_cldr.zip")
+sha256sums=('68f863ec6d7335f6df133f4aa94e0fd284489224c1b5f600d64fde403079c2df'
+            '78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89'
+            '431005849467937da777c8ee70009a8d45042fcd5a25e9e5b432b50d081d8c67')
 
 prepare() {
-  cp "$srcdir"/cldr-core-$_core.zip babel-$pkgver/cldr/cldr-core-$_core.zip
-  cp "$srcdir"/cldr-common-$_core.0.zip babel-$pkgver/cldr/cldr-common-$_core.0.zip
+  cp "$srcdir"/cldr-common-$_cldr.zip "$srcdir"/cldr-exemplars-delta-$_cldr.zip babel-$pkgver/cldr/
 }
 
 build(){
   cd "babel-$pkgver"
-  python setup.py import_cldr
-  python setup.py build
+  python scripts/download_import_cldr.py
+  python -m build --wheel --no-isolation --skip-dependency-check
 }
 
 check(){
@@ -41,6 +40,6 @@ check(){
 
 package_python-babel() {
   cd "babel-$pkgver"
-  python setup.py install --root="$pkgdir" --optimize=1 --skip-build
-  install -D -m0644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  _install_license_ LICENSE
 }
