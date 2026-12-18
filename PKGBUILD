@@ -1,7 +1,7 @@
 # Maintainer: Weird Gumi <weirdgumi@tutamail.com>
 
 pkgname=c3c
-pkgver=0.8.6
+pkgver=0.8.7
 pkgrel=1
 pkgdesc='Compiler for the C3 language'
 arch=(x86_64 aarch64 riscv64)
@@ -15,7 +15,7 @@ source=(
   $pkgname-$pkgver.tar.gz::https://github.com/c3lang/$pkgname/archive/refs/tags/v$pkgver.tar.gz
   0001-add-arm-disable.patch
 )
-sha256sums=('ce2bd6e7658b480278e3a3af7c999b7a55d8a042c26446e9ea317f9357a8416b'
+sha256sums=('c64184b324f956ebe9f5d0dc0bd508cf18f2053dec41fd4f0fb822efa872b4a3'
             'cbbc14146f155f75d370b2f97626ea1a5d0f28df2c9ba0f5e9fd976d1ae62cda')
 
 prepare() {
