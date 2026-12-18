@@ -1,25 +1,16 @@
 # Maintainer: Aleksana QwQ <me@aleksana.moe>
 
 pkgname=signify
-pkgver=32
-pkgrel=3
+pkgver=33
+pkgrel=1
 pkgdesc='OpenBSD tool to signs and verify signatures on files'
-url='https://github.com/aperezdc/signify'
+url='https://codeberg.org/aperezdc/signify'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 license=('ISC')
 depends=('musl' 'libbsd')
 makedepends=('bsd-compat-headers')
-source=("${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.xz"
-  signify-b64.patch)
-sha512sums=('9088b0e932eee4fdd3456082afae48160e4d87024154b9a9c02632f2b7318ca85362a3d296e2ecfa134dcec25d724a3c334238b0a05ffb5a722a21014309afe1'
-            '12915dc635e66847324bcb48082b99d98368d8528b0f7bfc84e67ce27c3cf88af3374d31ff6438e4f566a9e5f6bbc1c7447b3b3f69fbc34fff18831f95a71d4b')
-
-prepare()
-{
-  cd ${pkgname}-${pkgver}
-  # check if still needed in next version
-  patch signify.c $srcdir/signify-b64.patch
-}
+source=("$url/releases/download/v${pkgver}/$pkgname-$pkgver.tar.xz")
+sha512sums=('e58cc314c19553cd8d02a64c50ece38f3159bba7fb4e58c2d736593a475995a6e5f1c7da45a649e17e88b76246cb307377689caa16b5b186b674be3e57d04a76')
 
 build()
 {
