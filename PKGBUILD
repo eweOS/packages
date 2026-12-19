@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=mimalloc
-pkgver=3.7.1
+pkgver=3.7.2
 pkgrel=1
 pkgdesc="General-purpose allocator with excellent performance characteristics"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -11,7 +11,7 @@ makedepends=('cmake')
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
 )
-sha512sums=('f0e2e33ef03dadbd02bdf1e9be8ad423748aaa2fc552911b8008d166c9dc35cb7fdeec98d7563fe38c69a5225ad1aaeb8bba3e27eb81d9760e337fa6ce87a265')
+sha512sums=('9dedab0a2a6e84b62302006c639edc6788636c88e7dcc19450bae51623073288789d15f951cbe559a3e2e4e06f189a09267c383040bc6813c0c3b2eb9425e42f')
 
 build()
 {
