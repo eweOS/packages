@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=libglvnd
-pkgver=1.7.0
-pkgrel=7
+pkgver=1.7.1
+pkgrel=1
 pkgdesc="The GL Vendor-Neutral Dispatch library"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://gitlab.freedesktop.org/glvnd/libglvnd"
@@ -12,7 +12,7 @@ makedepends=('python' 'meson')
 optdepends=('mesa: An open-source implementation of graphics and computation APIs')
 provides=('libgl' 'libegl' 'libgles')
 source=("$url/-/archive/v$pkgver/libglvnd-v$pkgver.tar.gz")
-sha512sums=('7b6eb8e075b48f1d915b892044adc3260547d74ed61d1e2fa6c5f0f8c3527754abea314181e088626d4fd58bb221085e5288c4758d828e171c7dcb0e4991745c')
+sha512sums=('9b64cf0a09a6b02f93e9d6a4eb610dc37375eb47df240f3383bf709a10b2e68333a4e5af58257942776b439e3c0a2faf831f38ead5e7d9c1c538e5f6eb59432f')
 
 build()
 {
