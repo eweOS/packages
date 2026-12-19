@@ -2,19 +2,15 @@
 
 pkgbase=curl
 pkgname=(curl ca-certs)
-pkgver=8.23.0
+pkgver=8.24.0
 pkgrel=1
 pkgdesc='An URL retrieval utility and library'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url='https://curl.haxx.se'
 license=('MIT')
 depends=('musl' 'openssl' 'zlib' 'zstd' 'libpsl')
-# 0001: Backport, 2637791eb1e1 ("mk-ca-bundle.pl: add -x option to exclude specific CA roots")
-#	modified slightly to apply on 8.23.0
-source=("https://curl.haxx.se/download/${pkgname}-${pkgver}.tar.gz"
-	0001-mk-ca-bundle-pl-add-x-option-to-exclude.patch)
-sha512sums=('e05a7728b24b6d3dffab3e8dd50031e36412132945c5997413f7dae2b2fa3854f07c0f2f28d8251536776f8f2df42ed221d32cce07bb72d28f24fafb8110166b'
-            'c56bbbe7d15016bb928f3d26fa1642c1d1d6220e17cfd0af4c9fd34aa128a0c914237a0138373869e733be6a2c0e9d4d75f04f8fba7b2d4d171ced3d81537de8')
+source=("https://curl.haxx.se/download/${pkgname}-${pkgver}.tar.gz")
+sha512sums=('54c0058c610a200316afec2871524bec6ad4a27359c5544f8b3885ba94a99d4dd97e2ce9e3f3dd1c4f94f23c50dab8df0156b539c0f5a44600425d16d444cbe4')
 
 prepare() {
   _patch_ "$pkgbase-$pkgver"
@@ -37,9 +33,11 @@ package_curl() {
   cd build-curl
   make DESTDIR="${pkgdir}" install
   make DESTDIR="${pkgdir}" install -C scripts
+  _install_license_ "${srcdir}/${pkgbase}-${pkgver}/COPYING"
 }
 
 package_ca-certs() {
+  license=('MPL-2.0')
   depends=()
 
   cd "${srcdir}/curl-${pkgver}"
