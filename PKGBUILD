@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=sqlite
-pkgver=3.54.1
+pkgver=3.55.0
 _minorpatchver=${pkgver#3.}
 _minorver=${_minorpatchver%%.*}
 _patchver=${_minorpatchver##*.}
@@ -15,7 +15,7 @@ depends=('musl' 'readline' 'zlib')
 provides=('sqlite3' 'libsqlite3.so')
 options=('!emptydirs')
 source=("https://sqlite.org/2026/sqlite-autoconf-$_srcver.tar.gz")
-sha256sums=('926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e')
+sha256sums=('1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8')
 
 build()
 {
