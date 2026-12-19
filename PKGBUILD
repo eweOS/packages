@@ -1,9 +1,9 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=cmake
-pkgver=4.5.1
+pkgver=4.5.2
 _major_minor=${pkgver%.*}
-pkgrel=2
+pkgrel=1
 pkgdesc='The CMake toolsuite for building, testing and packaging software.'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 depends=(openssl)
@@ -15,7 +15,7 @@ license=(BSD-3-Clause)
 source=("$url/files/v$_major_minor/$pkgname-$pkgver.tar.gz"
 	"detect-eweOS.patch"
 	"0001-FindOpenGL-Add-support-for-libOpenGL-to-OpenGL-GLU-imported-target.patch")
-sha256sums=('a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e'
+sha256sums=('643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7'
             '02c915139f6041e4fc93ed4e0a1bdd9f635eb92bd14efab234c9bd238730d9a8'
             'ec257cc94254d0036a25d52d4ab74f5ee1a52e57559c67baa0ab26fc45ebf31f')
 
