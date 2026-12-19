@@ -8,7 +8,7 @@
 
 pkgbase=pcre2
 pkgname=(pcre2 pcre2-static)
-pkgver=10.49
+pkgver=10.50
 pkgrel=1
 pkgdesc='A library that implements Perl 5-style regular expressions. 2nd version'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -16,7 +16,7 @@ url='https://www.pcre.org/'
 license=('BSD-3-Clause')
 depends=('readline' 'zlib' 'bash')
 source=("https://github.com/PhilipHazel/pcre2/releases/download/$pkgname-$pkgver/$pkgname-$pkgver.tar.bz2")
-sha512sums=('eb8351788a479cb24bcc263243d6a00d28cc7285f26901d7f6001826aba7f7171a5bb3e7c944725432df6f303c10a794fd3a398429483bf4c1104df3de159687')
+sha512sums=('7b0d892fa3a8a56a2b2dfb0cb33772d49d8f51ba0f08d522ed2b8e6f01569f3086755088719f533aa48360e42bb583c16a6eee2abc9c7c165a0e25f11905bce5')
 
 build() {
   cd "$pkgname-$pkgver"
