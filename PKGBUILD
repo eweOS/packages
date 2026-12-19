@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=sdl2-compat
-pkgver=2.32.74
+pkgver=2.32.76
 pkgrel=1
 pkgdesc="An SDL2 compatibility layer that uses SDL3 behind the scenes"
 url="https://github.com/libsdl-org/sdl2-compat"
@@ -13,7 +13,7 @@ provides=("sdl2=${pkgver}")
 replaces=('sdl2')
 license=('Zlib')
 source=("https://github.com/libsdl-org/sdl2-compat/releases/download/release-${pkgver}/sdl2-compat-${pkgver}.tar.gz")
-sha256sums=('ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588')
+sha256sums=('36494b2094f0db24abdc8881c00ac584dc2e2b610d32cb2ffcd6aeac61eea936')
 
 build() {
   # sdl2-compat contains static libraries, thus we should enable
