@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=libmpdclient
-pkgver=2.27
+pkgver=2.28
 pkgrel=1
 pkgdesc="C library to implement a MPD client"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -10,7 +10,7 @@ license=(BSD-2-Clause BSD-3-Clause)
 makedepends=(meson)
 provides=(libmpdclient.so)
 source=("https://www.musicpd.org/download/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.xz")
-sha512sums=('53e57d272d860faf1b508f419baf1697785cace0788b5d873a53c7675fd7c2b8b700c49cacf13604b84c0098eb51ff24de5ebcae08ea92917f93b9aaca5c38c9')
+sha512sums=('cacbcfbf35e34b610321e74db9df46c0a20cfcce37af36dcb0d5aec1fe4c4bc612614646806d1518c98b29d4696c429c3c8d81e158fbec99a334070df3a5f09b')
 
 build() {
   ewe-meson build "$pkgname-$pkgver"
