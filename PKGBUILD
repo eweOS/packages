@@ -3,7 +3,7 @@
 _pkgbase=libjpeg-turbo
 pkgbase=libjpeg
 pkgname=libjpeg
-pkgver=3.2.1
+pkgver=3.2.2
 pkgrel=1
 pkgdesc="JPEG image codec with accelerated baseline compression and decompression"
 url="https://libjpeg-turbo.org/"
@@ -19,12 +19,8 @@ provides=(
   libjpeg-turbo
 )
 makedepends=(cmake ninja nasm linux-uapi-headers)
-# 0001: Backport, commit 2e87acde1ebe ("Build: Fix Un*x build if PIC disabled")
-#	Fixes shared library linking with LTO enabled
-source=(https://github.com/libjpeg-turbo/${_pkgbase}/releases/download/$pkgver/${_pkgbase}-$pkgver.tar.gz
-	0001-Build-Fix-Un-x-build-if-PIC-disabled.patch)
-sha256sums=('c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f'
-            '6c42310c19f466ba9b46b0c0e57cc78581903a0ffedd148f16aee5873a36f8c2')
+source=(https://github.com/libjpeg-turbo/${_pkgbase}/releases/download/$pkgver/${_pkgbase}-$pkgver.tar.gz)
+sha256sums=('6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a')
 
 prepare() {
 	_patch_ ${_pkgbase}-$pkgver
