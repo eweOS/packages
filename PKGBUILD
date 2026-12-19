@@ -21,8 +21,8 @@
 
 pkgname=vala
 _ver=0.56
-pkgver=$_ver.18
-pkgrel=7
+pkgver=$_ver.19
+pkgrel=1
 pkgdesc='Compiler for Vala'
 url='https://vala.dev'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -33,16 +33,10 @@ checkdepends=(dbus)
 # 0001: Downstream, slibtool puts libvalacodegen.so in codegen/.libs, which
 #	isn't covered by the LD_LIBRARY_PATH environment variable exported
 #	in tests-extra-environment.sh
-# 0002: Wait for upstream, starting from 13.0.0 graphviz starts to require
-#	size_t instead of unsigned int in arguments passed to gvRenderData,
-#	which is an ABI breakage. This patch modifies Vala code.
-#	https://gitlab.gnome.org/GNOME/vala/-/issues/1621
 source=("https://download.gnome.org/sources/vala/$_ver/vala-$pkgver.tar.xz"
-	"0001-fix-valadoc-ld-library-path.patch"
-	"0002-adjust-prototype-with-graphviz-13.0.0.patch")
-sha256sums=('f2affe7d40ab63db8e7b9ecc3f6bdc9c2fc7e3134c84ff2d795f482fe926a382'
-            '233af4e814b6cc9d91e605d401892d14ad3225172f596894e9aeb88ae7786581'
-            '11ccef3bface9aba97414646d43f99daf5a121a23a4e55314a50bd7cda19b19a')
+	"0001-fix-valadoc-ld-library-path.patch")
+sha256sums=('5ad7cbbfcc0de61b403d6797c9ef60455bfbebd8e162aec33b5b0b097adfb9d5'
+            '233af4e814b6cc9d91e605d401892d14ad3225172f596894e9aeb88ae7786581')
 
 prepare() {
 	# two checks fail
