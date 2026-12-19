@@ -1,15 +1,15 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=libpciaccess
-pkgver=0.18.1
-pkgrel=3
+pkgver=0.19.1
+pkgrel=1
 pkgdesc="X11 PCI access library"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 license=('custom')
 makedepends=('meson')
 url="https://xorg.freedesktop.org/"
 source=(${url}/releases/individual/lib/${pkgname}-${pkgver}.tar.xz)
-sha512sums=('ef27999446e735df2331e94219ee3dafe9198a2472bb452f63ef9c9c446d5431f9e231e224cfabdeba1402974a5a0064546f9abced4d1770f994f5fc0c2b3310')
+sha512sums=('24d86b191327a2d4c6dd3b7eceb80e5bbc92da0eaa269285089049c15d6ca7039308303f2a0f8e64262ad6c3950dc147cf887f9f29584c8625997369b225c8e8')
 
 build()
 {
