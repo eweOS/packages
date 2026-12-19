@@ -1,13 +1,13 @@
 # Maintainer: Weird Gumi <weirdgumi@tutamail.com>
 
 pkgname=zsh
-pkgver=5.9.2
+pkgver=5.9.3
 pkgrel=1
 pkgdesc='A very advanced and programmable command interpreter (shell) for UNIX'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://www.zsh.org
 license=('LicenseRef-Zsh AND GPL-2.0-only')
-depends=(gdbm libcap musl ncurses)
+depends=(gdbm libcap musl ncurses pcre2)
 makedepends=(linux-uapi-headers)
 backup=(etc/$pkgname/zprofile)
 install=$pkgname.install
@@ -21,7 +21,7 @@ source=(
   0002-fix-keymaps-path.patch
 )
 sha256sums=(
-  36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81
+  460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26
   230832038c3b8f67fdb1b284ac5f68d709cdb7f1bc752b0e60657b9b9d091045
   49f8170a95c621f6119df8e10271f1bbd679c8b7bd18e5fb996737588660f56f
   8a3f7c42f0386234a5c06a35dabbd3acb2c0df115e87f229043448a1a894183e
