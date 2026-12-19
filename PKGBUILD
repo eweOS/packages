@@ -2,8 +2,8 @@
 
 pkgbase=wlroots0.20
 pkgname=(wlroots0.20-devel wlroots0.20)
-pkgver=0.20.2
-pkgrel=3
+pkgver=0.20.3
+pkgrel=1
 pkgdesc='Modular Wayland compositor library'
 license=('MIT')
 url='https://gitlab.freedesktop.org/wlroots/wlroots'
@@ -13,7 +13,7 @@ makedepends=('flex' 'linux-headers' 'meson' 'wayland-protocols' 'hwdata'
 	     'libegl' 'pixman' 'wayland' 'libdisplay-info' 'lcms2' 'libliftoff'
 	     'libdrm')
 source=("$url/-/releases/$pkgver/downloads/wlroots-$pkgver.tar.gz")
-sha256sums=('80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733')
+sha256sums=('461111b1642392c274d09b661147ed53e71e557c096ff63c9ff1ee1831b9fb62')
 
 build() {
     ewe-meson "wlroots-$pkgver" build \
