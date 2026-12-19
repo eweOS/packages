@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=tdb
-pkgver=1.4.15
-pkgrel=2
+pkgver=1.4.16
+pkgrel=1
 pkgdesc='Trivial Database similar to GDBM but allows simultaneous commits'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 license=('GPL-3.0-or-later')
@@ -11,7 +11,7 @@ makedepends=('python' 'libxslt' 'docbook-xsl')
 optdepends=('python: for python bindings')
 provides=(libtdb.so)
 source=(https://samba.org/ftp/${pkgname}/${pkgname}-${pkgver}.tar.gz)
-sha256sums=('fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2')
+sha256sums=('2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8')
 
 build() {
    cd ${pkgname}-${pkgver}
