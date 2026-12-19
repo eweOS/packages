@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=limine
-pkgver=12.11.3
+pkgver=12.12.0
 pkgrel=1
 pkgdesc="An advanced, portable, multiprotocol bootloader"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -18,7 +18,7 @@ source=(
   limine-install
   update-limine-config
 )
-sha256sums=('cd64a0987cb6ee91a9f66bc0d3ebd207d08e53e5cf1c6bf9e72bcfbb0033ab97'
+sha256sums=('8c231fc8de9b7e89fce9ba0b9876af0d0000b82b4183662676e4c6189ea6aa23'
             'a93f5b67465c5dc55408720c5faaac343f7f8674fb112005540ad736bd10973b'
             '98904f4fd1dece1663e4f96e4022718d83706a3c05477ef07d20892d133a46a3'
             'b1d39bd3cc56b4d033f2ffe3c6f1eda8cbb0eb4788626e5041fcb56fa961ea86'
