@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=zxing-cpp
-pkgver=3.2.0
+pkgver=3.2.2
 pkgrel=1
 pkgdesc='A C++ library to decode QRCode'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -13,7 +13,7 @@ checkdepends=(gtest)
 source=(
   https://github.com/nu-book/zxing-cpp/archive/v$pkgver/$pkgname-$pkgver.tar.gz
 )
-sha256sums=('0cf0921252cfdff4efacdeb2825429db3ca92b3aa5876c757c7495bb312768b6')
+sha256sums=('0eedf11b78ec465538c5b168b27fcfcdf702cf6b554e054c8127ceeb7f97f503')
 
 build() {
   cmake -B build -S $pkgname-$pkgver \
