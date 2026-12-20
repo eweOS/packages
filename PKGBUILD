@@ -2,7 +2,7 @@
 
 pkgname=lapce
 pkgver=0.4.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Lightning-fast and Powerful Code Editor'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://lap.dev/lapce
