@@ -2,7 +2,7 @@
 
 pkgname=dbus
 pkgver=1.16.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Freedesktop.org message bus system"
 url="https://wiki.freedesktop.org/www/Software/dbus/"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -27,7 +27,7 @@ sha256sums=('823963ad1c6ba0b43e1c239aa2c9d548048a0dc03f9baeb166ecbe1cdf84f7b3'
             '89637ed2fef64e5f0fd67f297828242ec0d24e70468fd308c3c475f219bc815d'
             'da9ac8ffa3d3e063bce04332b58215e3741f4be4040307d0317a3ba775d3d68a'
             'ea47f0e560b61a089a4b2eadd1bb27983694ee0ef9e5f1417658a2d56f1bd620'
-            '9dc77d067c5980b0945150c648e89af7a0e23d520497712cc2e5be85eb5226c4'
+            '3879befd9634c016a66271e39f00233638e3bcccd9f48f43e3589c79638b16c6'
             'fd03ccef383b40c60fa538481c276ea113709a161cc340c6db00adf99d9e7993')
 
 build()
