@@ -8,7 +8,7 @@ pkgver=7.1.0
 pkgrel=6
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://www.archlinux.org/pacman/
-license=(GPL)
+license=(GPL-2.0-or-later)
 makedepends=(meson libarchive openssl ninja acl curl xz gpgme)  # TODO: asciidoc doxygen
 checkdepends=(python)
 # 0001: new feature, to be upstreamed
