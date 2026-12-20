@@ -5,7 +5,7 @@ pkgname=(
   ca-certificates-mozilla
 )
 pkgbase=nss
-pkgver=3.134
+pkgver=3.135
 pkgrel=1
 pkgdesc="Network Security Services"
 url="https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS"
@@ -32,7 +32,7 @@ source=(
   certdata2pem.py
   0001-remove-hardcoded-libgcc.patch
 )
-sha256sums=('94f32b1d76e821c78e76ea23781ad02bb39fe930408ab644552117c0edaa3508'
+sha256sums=('6a49695b07f8d9ba128c963f0e52e1bc0c2cbb004fbbb5877b6c37c6bd395d76'
             'f64282fbc8e73de51f88f41e5175d211a63a1a3e1cbf12512a8b9e229ad9d259'
             '142861cf04942c141e7a6d0d39a30b6d4b57f13f27d21bfa90c6abcd5d34de60'
             '28fb4f2b88be3e65b263ba62fd7db975c9fb4c2aafe859fb8b99880571a2cb81')
