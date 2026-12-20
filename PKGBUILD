@@ -3,7 +3,7 @@
 pkgbase=greetd
 pkgname=(greetd greetd-agreety)
 pkgver=0.10.3
-pkgrel=8
+pkgrel=9
 pkgdesc="Generic greeter daemon"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://git.sr.ht/~kennylevinsen/greetd"
@@ -16,7 +16,7 @@ source=(
 )
 sha256sums=('ee5cb70e0add4ca9c9fe57e47581ab0002d44c07743fb5492469f3b570db640b'
             '6e184cd7e902d00d3679097310f7afe90da361a2a40bf4b148085cb84de98bd2'
-            '969902535ab1fb399b50678f987a46277fd36dde7924b3e42851495ddfb5608b'
+            'e8efa40b43d9c4853ab9cd108b77a350a7efb8b355fb68d00c8a3e1563e30258'
             'a4c75d861abbea1ddca31b139859c03972a61820c6e65283110be90d0c11f596')
 optdepends=('turnstile: user service and session manager support')
 makedepends=(rust pam)
