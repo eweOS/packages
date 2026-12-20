@@ -1,4 +1,4 @@
-type = bgprocess
-command = /usr/sbin/vnstatd -n
+type = process
+command = /usr/bin/vnstatd -n
 smooth-recovery = true
 depends-on: network.target
