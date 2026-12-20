@@ -3,7 +3,7 @@
 pkgbase=wlroots0.20
 pkgname=(wlroots0.20-devel wlroots0.20)
 pkgver=0.20.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Modular Wayland compositor library'
 license=('MIT')
 url='https://gitlab.freedesktop.org/wlroots/wlroots'
@@ -12,8 +12,18 @@ makedepends=('flex' 'linux-headers' 'meson' 'wayland-protocols' 'hwdata'
 	     'libinput' 'seatd' 'libudev-zero' 'libxkbcommon' 'libgles' 'mesa'
 	     'libegl' 'pixman' 'wayland' 'libdisplay-info' 'lcms2' 'libliftoff'
 	     'libdrm')
-source=("$url/-/releases/$pkgver/downloads/wlroots-$pkgver.tar.gz")
-sha256sums=('461111b1642392c274d09b661147ed53e71e557c096ff63c9ff1ee1831b9fb62')
+# 0001: Backport, add libinput 1.33 switch support, upstream commit 34faf7a8f485
+# https://gitlab.freedesktop.org/wlroots/wlroots/-/commit/34faf7a8f48513729856b505324b9dcefc5247c9
+source=(
+    "$url/-/releases/$pkgver/downloads/wlroots-$pkgver.tar.gz"
+    "0001-backend-libinput-add-support-for-v1.33.patch"
+)
+sha256sums=('461111b1642392c274d09b661147ed53e71e557c096ff63c9ff1ee1831b9fb62'
+            '2593618feeabf2471130cc58d4951c30d8c6251733407d4be25dadb21cd208c4')
+
+prepare() {
+    _patch_ "wlroots-$pkgver"
+}
 
 build() {
     ewe-meson "wlroots-$pkgver" build \
