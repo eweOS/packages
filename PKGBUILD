@@ -5,66 +5,70 @@
 # Contributor : Nick Erdmann <erdmann@date.upb.de>
 
 pkgname=nethack
-pkgver=3.6.7
-pkgrel=3
+pkgver=5.0.0
+pkgrel=1
 pkgdesc='A single player dungeon exploration game'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://www.nethack.org/index.html"
-license=('custom')
-depends=('ncurses')
-makedepends=('bison' 'linux-headers')
+license=('NGPL')
+depends=('ncurses' 'lua54')
+makedepends=('linux-headers')
+# 0001: Downstream, build against eweOS lua54 instead of the empty Git submodule
 source=(
   "https://www.nethack.org/download/${pkgver}/${pkgname}-${pkgver//./}-src.tgz"
+  "0001-use-system-lua54.patch"
+  "${pkgname}.sysusers"
   "${pkgname}.tmpfiles"
 )
-sha512sums=('7890d17e087f4344d30e9a908fa1f24d7c72bc714c4a6415ed59800902cc0aa6b3ce94c5d73857b0222349b96b1fdc8bf3f93b3ac1153477ad1419af7b0d3fb5'
-            '277503212c0b2f9344ef6493ecbff6d0aab6ecf148885db23bbb55d9eebdcd0f48f4abd2e42aa7aed8fd8d426e48f011912e2d3c1d7a85f407846f8a7be84ee9')
-
+sha512sums=('a668525d9030055a4b7a504ff6a6b028d4a6d6db5b79a1f1e716d60d40346c0e6d4ac281f393a6ae8aa0453103850bafc67882a75f0518fecc6225af5efda1db'
+            'dc65a58bb2c2c276791e22f7318f641614b43179e1204a21e70db9cb1ecaaea7281e143a22e7fe392497e85ad7e0e712869b16170d78a24775a9b0fb5fe3d0b4'
+            '1d25aa38b6c31c5f23fbdf07cd4f473bc5f624d45b924218becaca7ccecad3afe91dd77717cfefeaf0fb183cae71b6a14a25d4cd97a560145d5d89a90f1b70bb'
+            'eb3cc732e940469850e4bfe84fc2be0e291f5597db5cd04ee48b7ba7e9eb44a61ea15fc139445ab5db0decd291a2e51a2a0727362a93018dfce67c0c113a4732')
 _builddir="NetHack-${pkgver}"
 
 prepare()
 {
-  cd $_builddir
+  _patch_ "$_builddir"
 
-  sed -e 's|^/\* \(#define LINUX\) \*/|\1|' \
-    -e 's|^/\* \(#define TIMED_DELAY\) \*/|\1|' -i include/unixconf.h
+  cd "$_builddir"
 
   # we are setting up for setgid games, so modify all necessary permissions
   # to allow full access for groups
 
-  sed -e '/^HACKDIR/ s|/games/lib/\$(GAME)dir|/var/games/nethack/|' \
+  sed -e '/^HACKDIR/ s|/games/lib/nethackdir|/var/games/nethack/|' \
     -e '/^SHELLDIR/ s|/games|/usr/bin|' \
     -e '/^VARDIRPERM/ s|0755|0775|' \
     -e '/^VARFILEPERM/ s|0600|0664|' \
     -e '/^GAMEPERM/ s|0755|02755|' \
     -e 's|\(DSYSCF_FILE=\)\\"[^"]*\\"|\1\\"/var/games/nethack/sysconf\\"|' \
-    -e 's|\(DHACKDIR=\)\\"[^"]*\\"|\1\\"/var/games/nethack/\\"|' -i sys/unix/hints/linux
+    -e 's|\(DHACKDIR=\)\\"[^"]*\\"|\1\\"/var/games/nethack/\\"|' \
+    -i sys/unix/hints/linux.500
 
   sed -e 's|^#GAMEUID.*|GAMEUID = root|' \
     -e 's|^#GAMEGRP.*|GAMEGRP = games|' \
     -e '/^FILEPERM\s*=/ s|0644|0664|' \
     -e '/^DIRPERM\s*=/ s|0755|0775|' -i sys/unix/Makefile.top
-
-  sed -e "/^MANDIR\s*=/s|/usr/man/man6|$pkgdir/usr/share/man/man6|" -i sys/unix/Makefile.doc
-
 }
 
 build()
 {
-  cd $_builddir/sys/unix
-  sh setup.sh hints/linux
+  cd "$_builddir/sys/unix"
+  sh setup.sh hints/linux.500
 
-  cd "$srcdir"/$_builddir
-  make
+  cd "$srcdir/$_builddir"
+  make musl=1 WANT_WIN_TTY=1 WANT_WIN_CURSES=1 \
+    CCFLAGS="$CFLAGS $CPPFLAGS -DNHL_VERSION_EXPECTED=LUA_VERSION_RELEASE_NUM" \
+    LFLAGS="$LDFLAGS -lm"
 }
 
 package()
 {
-  cd $_builddir
+  cd "$_builddir"
 
   install -dm755 "$pkgdir"/usr/share/{man/man6,doc/nethack}
   install -dm775 "$pkgdir"/var/games/
-  make PREFIX="$pkgdir" -j1 install manpages # Multi-threaded builds fail.
+  make musl=1 WANT_WIN_TTY=1 WANT_WIN_CURSES=1 \
+    PREFIX="$pkgdir" MANDIR="$pkgdir/usr/share/man/man6" -j1 install manpages
   sed -e "s|HACKDIR=$pkgdir/|HACKDIR=/|" \
     -e 's|HACK=$HACKDIR|HACK=/usr/lib/nethack|' \
     -i "$pkgdir"/usr/bin/nethack
@@ -72,7 +76,8 @@ package()
   install -dm755 "$pkgdir"/usr/lib/nethack
   mv "$pkgdir"/var/games/nethack/{nethack,recover} "$pkgdir"/usr/lib/nethack/
 
-  install -vDm 644 ../${pkgname}.tmpfiles "${pkgdir}/usr/lib/tmpfiles.d/${pkgname}.conf"
+  _install_sysusers_ "$srcdir/${pkgname}.sysusers"
+  _install_tmpfiles_ "$srcdir/${pkgname}.tmpfiles"
 
   install -Dm644 doc/Guidebook.txt "$pkgdir"/usr/share/doc/nethack/Guidebook.txt
   install -Dm644 dat/license "$pkgdir"/usr/share/licenses/$pkgname/LICENSE

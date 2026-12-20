@@ -1,2 +1,9 @@
 d /var/games 0775 root games
+z /var/games/nethack 0775 root games
+z /var/games/nethack/save 0775 root games
+z /var/games/nethack/livelog 0664 root games
+z /var/games/nethack/logfile 0664 root games
+z /var/games/nethack/perm 0664 root games
+z /var/games/nethack/record 0664 root games
+z /var/games/nethack/xlogfile 0664 root games
 z /usr/lib/nethack/nethack 2755 root games
