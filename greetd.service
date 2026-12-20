@@ -1,5 +1,5 @@
 type = process
 command = /usr/bin/greetd
 depends-on: rc.target
-waits-for.d: /usr/lib/dinit/system/greetd.d
+waits-for.d: /usr/lib/dinit.d/greetd.d
 before: login.target
