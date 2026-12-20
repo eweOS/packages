@@ -2,13 +2,15 @@
 
 pkgname=mpd
 pkgver=0.24.20
-pkgrel=1
+pkgrel=2
 pkgdesc="Flexible, powerful, server-side application for playing music"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://www.musicpd.org/"
 license=(
   BSD-2-Clause
   GPL-2.0-or-later
+  ISC
+  LGPL-2.1-only
 )
 depends=(
   hicolor-icon-theme
@@ -56,7 +58,7 @@ sha512sums=('b5882c18a3f4b24771a56ab107a986fe2b8548a8cf54d3b50c027c005ed13fbd4dd
             '00be5ce1b167492946e049c66de472a482ff1e1c8939f6029626ff842f6370f1b7a046958a8ae58d56eb9eb192a05448fcb2ec072fe8614a836ee9e9df4dd027'
             '88ba2b6624e7dddd13a51e6fb9c7a65226d0c5b0645183901d6434c23fa0aca605989be0c600f2197c99c1b4c64396477aa15ab3c427087e86bb652977428aae'
             'f0ea57836f575dec93b12afb6c730c706b8745d25811152960dcd1f079760c2adda0b8af8e16e8329cc073c3b4e00edbbeea959ec6e1f5003ea77b0b6478262a'
-            '591364387c8c024ec7a8b1d30cccdd432836388ebeed366a686086bff3c0b9497504c03a0cb0da4ba825a06020b8ae863796edf27fd92e95f3ed44d4b29b30b9'
+            '4aa30e7c38caeec231c0c811c4a11161656b2d5430158da0106e73dfb194339e1a40c0e265d332a3d17fdad15b013d071065619545aff03e5dede2baa66534e4'
             '8b2618202101fef6ba9d69ffe641a66d83f22a678ebd9d474327274fbb5ffdc21497fdf69504425943a66af55d5a77d736f62dcc55f50eca2c4aa99c8d3bd92b')
 
 prepare() {
@@ -117,8 +119,11 @@ package() {
 
   DESTDIR="$pkgdir" ninja -C build install
   install -vDm 644 $pkgname/doc/${pkgname}conf.example -t "$pkgdir/usr/share/doc/$pkgname/"
-  # NOTE: BSD-2-Clause license file currently missing: https://github.com/MusicPlayerDaemon/MPD/issues/1877
-  # install -vDm 644 $pkgname-$pkgver/LICENSES/BSD-2-Clause -t "$pkgdir/usr/share/licenses/$pkgname/"
+  _install_license_ "$srcdir/$pkgname/LICENSES/BSD-2-Clause.txt" BSD-2-Clause.txt
+  _install_license_ "$srcdir/$pkgname/LICENSES/GPL-2.0-or-later.txt" GPL-2.0-or-later.txt
+  _install_license_ "$srcdir/$pkgname/LICENSES/ISC.txt" ISC.txt
+  _install_license_ "$srcdir/$pkgname/LICENSES/LGPL-2.1-only.txt" LGPL-2.1-only.txt
+  _dinit_install_services_ "$srcdir/$pkgname.service"
   install -vDm 644 $pkgname.conf -t "$pkgdir/etc/"
   install -vDm 644 $pkgname.sysusers "$pkgdir/usr/lib/sysusers.d/$pkgname.conf"
   install -vDm 644 $pkgname.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/$pkgname.conf"
