@@ -5,7 +5,7 @@
 pkgbase=pacman
 pkgname=(libalpm pacman repo-tools)
 pkgver=7.1.0
-pkgrel=5
+pkgrel=6
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://www.archlinux.org/pacman/
 license=(GPL)
@@ -35,7 +35,7 @@ sha256sums=('1090f680958a73dc1f443a1eb919bd2ad77b3caff38e92e9737dec100c647bc9'
             '0865036ef04a06b00926640ac7db2275988b834f435101e8110eedf8a2e58b88'
             'a2c787c7e56d6ae79259e7d99433ee50bde6a6afbc2dafcb8c2c9584ba1d660c'
             '738432ead6dae6c63a5cbd33e110f8a5e34f5143d125e183cf77dc3dbe87fe92'
-            '9b1e4d7076137fb8ebb609068403024dc66d6d3c3b53b718401d4c79c8437d8f'
+            '5333ff411cc43ad8073c4c0b553426c5e44e359bf0b5fef5434f2378bc8210a7'
             '7d2ad28bef8f9f77f33929d2050244a6f29941de6ad0793b6820caee3dbd84e3'
             '5648db8988c73588c05eccaa4329f6d3bd95ec1e39f2337eb1f21641ee73d479'
             '35bcd3281043a7f4cc6ac7ee4b8978c0a90b3a14961139fdf24622100107af98'
