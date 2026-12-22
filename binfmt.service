@@ -1,3 +1,6 @@
 type = scripted
 command = /usr/bin/binfmt-manager reload
 stop-command = /usr/bin/binfmt-manager unregister-all
+restart = false
+depends-on: early.target
+before: login.target
