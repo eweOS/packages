@@ -1,0 +1,75 @@
+# musl does not provide <error.h>. Provide an error() fallback using <err.h>
+# so debugedit and its helper tools build on musl.
+#
+# Closes: https://bugs.gentoo.org/714206
+--- a/configure.ac
++++ b/configure.ac
+@@ -108,6 +108,8 @@
+ 
+ # Checks for header files.
+ AC_CHECK_HEADERS([fcntl.h inttypes.h limits.h malloc.h stddef.h stdint.h stdlib.h string.h unistd.h])
++AC_CHECK_HEADERS([error.h],
++		 [AC_DEFINE(HAVE_ERROR_H, 1, [has error.h -- non musl system])])
+ 
+ # Checks for typedefs, structures, and compiler characteristics.
+ AC_CHECK_HEADER_STDBOOL
+--- a/tools/debugedit.c
++++ b/tools/debugedit.c
+@@ -26,7 +26,17 @@
+ #include <byteswap.h>
+ #include <endian.h>
+ #include <errno.h>
++#ifdef HAVE_ERROR_H
+ #include <error.h>
++#else
++#include <err.h>
++#include <stdlib.h>
++#define error(status, errnum, ...) do { \
++  if (errnum) { errno = (errnum); warn(__VA_ARGS__); } \
++  else warnx(__VA_ARGS__); \
++  if (status) exit(status); \
++} while (0)
++#endif
+ #include <limits.h>
+ #include <string.h>
+ #include <stdlib.h>
+--- a/tools/sepdebugcrcfix.c
++++ b/tools/sepdebugcrcfix.c
+@@ -21,7 +21,17 @@
+ 
+ #include <endian.h>
+ #include <errno.h>
++#ifdef HAVE_ERROR_H
+ #include <error.h>
++#else
++#include <err.h>
++#include <stdlib.h>
++#define error(status, errnum, ...) do { \
++  if (errnum) { errno = (errnum); warn(__VA_ARGS__); } \
++  else warnx(__VA_ARGS__); \
++  if (status) exit(status); \
++} while (0)
++#endif
+ #include <fcntl.h>
+ #include <gelf.h>
+ #include <libelf.h>
+--- a/tools/debugedit-classify-ar.c
++++ b/tools/debugedit-classify-ar.c
+@@ -25,7 +25,17 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <errno.h>
++#ifdef HAVE_ERROR_H
+ #include <error.h>
++#else
++#include <err.h>
++#include <stdlib.h>
++#define error(status, errnum, ...) do { \
++  if (errnum) { errno = (errnum); warn(__VA_ARGS__); } \
++  else warnx(__VA_ARGS__); \
++  if (status) exit(status); \
++} while (0)
++#endif
+ #include <string.h>
+ #include <sys/stat.h>
+ #include <getopt.h>

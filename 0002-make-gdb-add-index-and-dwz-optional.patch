@@ -1,0 +1,57 @@
+# gdb and dwz are not available in eweOS. Keep find-debuginfo buildable and
+# let its -i and --run-dwz options report the missing helper at runtime.
+--- a/configure.ac
++++ b/configure.ac
+@@ -68,7 +68,7 @@
+ 
+ AC_CHECK_PROG([HAS_GDB_ADD_INDEX], [gdb-add-index], [yes], [no])
+ if test x$HAS_GDB_ADD_INDEX = xno; then
+-  AC_MSG_ERROR([gdb-add-index needed by find-debuginfo])
++  AC_MSG_WARN([gdb-add-index not found, find-debuginfo -i will not work])
+ fi
+ 
+ AC_CHECK_PROG([HAS_EU_ELFLINT], [eu-elflint], [yes], [no])
+@@ -93,7 +93,7 @@
+   fi
+   CFLAGS="$save_CFLAGS"
+ else
+-  AC_MSG_ERROR([dwz needed by find-debuginfo])
++  AC_MSG_WARN([dwz not found, find-debuginfo --run-dwz will not work])
+ fi
+ AC_SUBST([DWZ_J])
+ 
+@@ -228,12 +228,20 @@
+ # (and silently throws away). Making gdb-add-index plus dwz tests fail.
+ # This is not very accurate, there are dwz versions 0.15 with the gdb_index
+ # version 9 support backported.
+-GDB_VERSION_STRING=$(gdb --version | head -1)
++if test x$HAS_GDB_ADD_INDEX = xyes; then
++  GDB_VERSION_STRING=$(gdb --version 2>/dev/null | head -1)
++else
++  GDB_VERSION_STRING=
++fi
+ # The double [[ and ]] is because of configure.ac being an m4 script.
+ GDB_VERSION_REGEXP='s/.* ([[0-9]]+)\.([[0-9]]+).*/\1/'
+ GDB_MAJOR=$(echo "$GDB_VERSION_STRING" | sed -E "$GDB_VERSION_REGEXP")
+-# Older dwz output --version to stderr.
+-DWZ_VERSION_STRING=$(dwz --version 2>&1 | head -1)
++if test "x$DWZ" = "xdwz"; then
++  # Older dwz output --version to stderr.
++  DWZ_VERSION_STRING=$(dwz --version 2>&1 | head -1)
++else
++  DWZ_VERSION_STRING=
++fi
+ # The double [[ and ]] is because of configure.ac being an m4 script.
+ DWZ_VERSION_REGEXP_MAJOR='s/.* ([[0-9]]+)\.([[0-9]]+).*/\1/'
+ DWZ_VERSION_REGEXP_MINOR='s/.* ([[0-9]]+)\.([[0-9]]+).*/\2/'
+@@ -242,7 +250,9 @@
+ AC_CACHE_CHECK([gdb and dwz versions for gdb-add-index tests], ac_cv_gdb_dwz_ver, [dnl
+ ac_cv_gdb_dwz_ver="$GDB_MAJOR-vs-$DWZ_MAJOR.$DWZ_MINOR"
+ ])
+-if test "$GDB_MAJOR" -lt "15"; then
++if test -z "$GDB_MAJOR" || test -z "$DWZ_MAJOR"; then
++  GDB_ADD_INDEX_CHECKS_OK="no"
++elif test "$GDB_MAJOR" -lt "15"; then
+   GDB_ADD_INDEX_CHECKS_OK="yes"
+ elif test "$DWZ_MAJOR" -gt "0"; then
+   GDB_ADD_INDEX_CHECKS_OK="yes"
