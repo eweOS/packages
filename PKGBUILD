@@ -10,7 +10,7 @@ pkgbase=webkit2gtk
 # package size).
 pkgname=(webkit2gtk-4.1 webkit2gtk-6.0
 	 webkit2gtk-4.1-docs webkit2gtk-6.0-docs)
-pkgver=2.54.3
+pkgver=2.54.5
 pkgrel=1
 pkgdesc='GTK port of the WebKit rendering engine'
 url='https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz'
@@ -28,7 +28,7 @@ makedepends=(cmake ruby unifdef ninja gstreamer-devel gst-plugins-bad
 #	architectures.
 source=("https://webkitgtk.org/releases/webkitgtk-$pkgver.tar.xz"
 	0001-Turn-on-system-malloc.patch)
-sha256sums=('2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862'
+sha256sums=('006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1'
             '24bcf3e2eaa9b5bd00b56b24eb856551d2e39d4d552b81c455972e95a216b215')
 
 prepare() {
