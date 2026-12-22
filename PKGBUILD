@@ -2,7 +2,7 @@
 
 pkgname=dbus
 pkgver=1.16.6
-pkgrel=2
+pkgrel=3
 pkgdesc="Freedesktop.org message bus system"
 url="https://wiki.freedesktop.org/www/Software/dbus/"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -56,7 +56,13 @@ build()
 }
 
 check () {
-  meson test -C build
+  local timeout_multiplier=1
+  if [[ $CARCH == riscv64 ]]; then
+    # test-refs exceeds its 60-second internal timeout on riscv64.
+    timeout_multiplier=5
+    export DBUS_TEST_TIMEOUT_MULTIPLIER="$timeout_multiplier"
+  fi
+  meson test -C build --timeout-multiplier "$timeout_multiplier"
 }
 
 package()
