@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=skalibs
-pkgver=2.14.5.1
-pkgrel=2
+pkgver=2.16.0.0
+pkgrel=1
 pkgdesc='A library suite supporting skarnet.org software.'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 depends=(musl)
@@ -10,7 +10,7 @@ provides=(libskarnet.so)
 url='http://skarnet.org/software/skalibs/'
 license=(ISC)
 source=("http://skarnet.org/software/skalibs/skalibs-${pkgver}.tar.gz")
-sha256sums=('fa359c70439b480400a0a2ef68026a2736b315025a9d95df69d34601fb938f0f')
+sha256sums=('90a3deda94a40d7d6a4495fe6feaf91c0185e0428d59cbd150a1a468741269aa')
 
 build()
 {
