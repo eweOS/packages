@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=geos
-pkgver=3.15.0
+pkgver=3.15.1
 pkgrel=1
 pkgdesc="C/C++ library for computational geometry"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -11,7 +11,7 @@ depends=(bash)
 makedepends=(cmake)
 options=(!emptydirs)
 source=(https://download.osgeo.org/$pkgname/$pkgname-$pkgver.tar.bz2)
-sha256sums=('d5e5192a686d065eaed082de14dd26244c5c8e02bff16b2c6cce3265f648e00e')
+sha256sums=('8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571')
 
 build() {
   cmake -B build -S $pkgname-$pkgver \
