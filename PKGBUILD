@@ -2,7 +2,7 @@
 
 pkgname=utmps
 pkgver=0.1.3.2
-pkgrel=2
+pkgrel=3
 pkgdesc='An implementation of the utmpx.h family of functions performing user accounting'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url='http://skarnet.org/software/utmps/'
@@ -20,7 +20,7 @@ source=(
 
 sha256sums=('b114d56aecac89c05cb4c0ed33c6388a02114b09de9cce384ab9b8a934698668'
             'd0695f3d73bfc2dc13a56ee4cb40a1777309a87fbfb7a372349531f45ea5babc'
-            '6ea7cdf9b962298ca16d1bd6b7399fa4c780ab4123fb17847282fd0b2f86a7dd'
+            '919ebab3e46586e8b58618be3241e5424838b1da23b86ff25f3528a84200cf1a'
             'cd4e9a446d0b6926603b8831dc5e29d2b9a652e11b865be5cf8e877d6adde745'
             '51e3ec061e78cb8052a757e3fa2c9cb22c428d4314f8be02f9844d393feab393'
             'b9b885065456df4d54bc68fd96cfdd9111d9cd300f6225a79e5b8cd2afa538aa'
