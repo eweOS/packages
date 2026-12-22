@@ -2,7 +2,7 @@
 
 pkgbase=libffi
 pkgname=(libffi libffi-static)
-pkgver=3.8.1
+pkgver=3.8.3
 pkgrel=1
 pkgdesc='A portable Foregin Function Interface library.'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ checkdepends=(dejagnu)
 provides=(libffi.so)
 source=("https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz")
 
-sha256sums=('81e879c094cc5ec3186c48510c6385ac6b3e866192e8bc71a35245703757ee40')
+sha256sums=('ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2')
 
 prepare() {
   _patch_ "$pkgname-$pkgver"
@@ -44,6 +44,7 @@ check() {
 package_libffi() {
   cd "$pkgname-$pkgver"
   make DESTDIR="$pkgdir" install
+  _install_license_ "$srcdir/$pkgbase-$pkgver/LICENSE"
 
   cd "$pkgdir"
   _pick_ libffi-static usr/lib/*.a
@@ -53,4 +54,5 @@ package_libffi-static() {
   depends=(libffi="$pkgver-$pkgrel")
   options=(staticlibs !strip)
   mv "$srcdir"/pkgs/libffi-static/* "$pkgdir"
+  _install_license_ "$srcdir/$pkgbase-$pkgver/LICENSE"
 }
