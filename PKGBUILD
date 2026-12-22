@@ -2,7 +2,7 @@
 # Maintainer: Aleksana QwQ <me@aleksana.moe>
 
 pkgname=vim
-pkgver=9.2.1543
+pkgver=9.2.1545
 pkgrel=1
 pkgdesc='An IMproved version of the vi editor'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -18,7 +18,7 @@ optdepends=(
 makedepends=(python lua)
 options=(emptydirs)
 source=("https://github.com/vim/vim/archive/v${pkgver}.tar.gz")
-sha256sums=('002b76e4fcf9ceb227e1bdd39b22ecdbeca3b281768c072dbc54fb4051ca1c13')
+sha256sums=('a67365aaa9442e071b50e2d94524b5eddc35bdff8d7ddeebf3137e84b17dd7b9')
 
 build()
 {
