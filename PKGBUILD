@@ -1,7 +1,7 @@
 # Maintainer: Yao Zi <ziyao@disroot.org>
 
 pkgname=intel-gmmlib
-pkgver=22.10.2
+pkgver=22.11.0
 pkgrel=1
 pkgdesc='Intel Graphics Memory Management Library'
 url='https://github.com/intel/gmmlib/'
@@ -12,7 +12,7 @@ depends=(musl)
 makedepends=(cmake)
 provides=(libigdgmm.so)
 source=("https://github.com/intel/gmmlib/archive/refs/tags/intel-gmmlib-$pkgver.tar.gz")
-sha256sums=('94d0038ef92bb65b86d08f004197c56f8d81f82f9ac7a25c202a88afd653a30b')
+sha256sums=('9b06d4c6c9b34d634da4cb6a049c783e5e523055373a40b04a967ed9a4cc7957')
 _dirname="gmmlib-intel-gmmlib-$pkgver"
 
 build() {
