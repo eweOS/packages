@@ -1,26 +1,32 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=nvtop
-pkgver=3.4.0
+pkgver=4.0.0
 pkgrel=1
-pkgdesc="GPUs process monitoring for AMD, Intel and NVIDIA"
+pkgdesc="Interactive GPU and accelerator process monitor"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://github.com/Syllo/nvtop"
-license=('GPL3')
-depends=('ncurses' 'libudev')
+license=('GPL-3.0-or-later')
+depends=('ncurses' 'libudev' 'hicolor-icon-theme')
 makedepends=('cmake' 'libdrm' 'linux-headers')
 source=("https://github.com/Syllo/nvtop/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha512sums=('170da46785c7a9b93e067a39f21298617b4be6a367baa2162e114d027cdbed58e2da8a8adcfe432b0115771bd6314a5fbe409fe8dd1ec1cde5d22e5b57687ac2')
+sha512sums=('94982a4926626385ec1e6d5fbf3841452b351aab834d360de8b6224d8350da20657f857b2c21997de7c2dac7e049068eb50192d760dbbada7cff494682f7b0ce')
 
 build() {
-  cd $pkgname-$pkgver
+  local cmake_options=(
+    -S "$pkgname-$pkgver"
+    -B build
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo
+    -DCMAKE_INSTALL_PREFIX=/usr
+    -DNVIDIA_SUPPORT=ON
+    -DAMDGPU_SUPPORT=ON
+  )
 
-  cmake -DCMAKE_INSTALL_PREFIX=/usr -DNVIDIA_SUPPORT=ON -DAMDGPU_SUPPORT=ON .
-  make
+  cmake "${cmake_options[@]}"
+  cmake --build build
 }
 
 package() {
-  cd $pkgname-$pkgver
-
-  make DESTDIR="$pkgdir/" install
+  DESTDIR="$pkgdir" cmake --install build
+  _install_license_ "$srcdir/$pkgname-$pkgver/COPYING"
 }
