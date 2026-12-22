@@ -2,7 +2,7 @@
 
 pkgname=firefox
 pkgver=159.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Standalone web browser from mozilla.org"
 url="https://www.mozilla.org/firefox/"
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -50,6 +50,8 @@ makedepends=(
 #	See also https://webrtc-review.googlesource.com/c/src/+/436140
 # 0004: Should be upstreamed to libwebrtc, fix compilation errors about unknown
 #	type "pid_t" caused by missing header inclusion.
+# 0005: Downstream, fix llama.cpp RVV feature detection, see
+#	https://github.com/felixonmars/archriscv-packages/blob/master/firefox/llama-rvv-feature-detection.patch
 source=(
   https://archive.mozilla.org/pub/firefox/releases/$pkgver/source/firefox-$pkgver.source.tar.xz
   mozconfig
@@ -59,6 +61,7 @@ source=(
   0002-third_party-webrtc-Build-Wayland-Screen-Capturer-on-.patch
   0003-musl-linux-Don-t-import-conflicting-libc.patch
   0004-libwebrtc-desktop_capture-Add-missing-include-to-sys.patch
+  0005-llama-rvv-feature-detection.patch
 )
 sha256sums=('b5fe407199685f8bddf3b2c81feb8b805429e6f3d307c9430f53456f85b6e063'
             '5efe32a0f0d8c7219cd9f58e5fc9aa9f388457dff4e4bfdd372b13456cce3f2b'
@@ -67,7 +70,8 @@ sha256sums=('b5fe407199685f8bddf3b2c81feb8b805429e6f3d307c9430f53456f85b6e063'
             'c8b1597c550a54b7739f73f53683cf338d41ffaa4b3c95960d295d2efd8e0591'
             'e25999a4a3dd9aa27e3378b76faa11a62d47e2887af781608ec4c4dd8e0a812d'
             '170bf42a464f85343b6da3c9aecca5f429311111f4bbad6e27a43947f25722cd'
-            '6363d9d9000a69589b98a265cdab9de8d57680e60a624fe62259af80e323953e')
+            '6363d9d9000a69589b98a265cdab9de8d57680e60a624fe62259af80e323953e'
+            '14904102c58b82b15460ff8712d2b6317f5d2bab47cd0c0e428a8b131192c751')
 # FIXME: ADD MORE MEMORY!!!
 options=(!lto)
 
