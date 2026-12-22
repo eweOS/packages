@@ -2,20 +2,20 @@
 # Contributor: Aleksana QwQ <me@aleksana.moe>
 
 pkgname=libgit2
-pkgver=1.9.8
+pkgver=2.0.0
 pkgrel=1
 epoch=1
 pkgdesc="A linkable library for Git"
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url="https://libgit2.org"
 license=('GPL-2.0-only WITH GCC-exception-2.0')
-depends=(llhttp musl openssl pcre2 zlib)
-makedepends=(cmake libssh2 python)
+depends=(libssh2 llhttp musl openssl pcre2 zlib)
+makedepends=(cmake python)
 provides=(libgit2.so)
 source=(
   $pkgname-$pkgver.tar.gz::https://github.com/$pkgname/$pkgname/archive/v$pkgver.tar.gz
 )
-sha512sums=('126f117ba5d360654cb8128e8c56ef3c2157b1731d7ca5f5ff077dbb0543446741fb8879c8c3c65a71f6669d6ea8b845de3c9d8c446681d0adf054bf3502b9a6')
+sha512sums=('950697871777ad138f2c039d7b1f033cd7e5ed3a976c23afab314df04241887f49f052764f1445606b5584a9e5b3edc95360af151a6f162a300c45920ff8fdc7')
 
 build()
 {
@@ -26,7 +26,7 @@ build()
     -DUSE_HTTPS=OpenSSL \
     -DREGEX_BACKEND=pcre2 \
     -DUSE_SSH=ON \
-    -DTHREADSAFE=ON \
+    -DUSE_THREADS=ON \
     -Wno-dev \
     -B build \
     -S $pkgname-$pkgver
@@ -36,9 +36,15 @@ build()
 check()
 {
   # NOTE: disable tests requiring the internet and relying on non-existent resources
-  ctest --test-dir build \
-    --output-on-failure \
-    -E "auth_clone|online|proxy|ssh|"
+  # clone::nonetwork::bad_urls attempts git:// connections and hangs when port 9418 is filtered
+  (
+    cd build/tests/libgit2
+    ../../libgit2_tests -xonline -xclone::nonetwork
+  )
+  (
+    cd build/tests/util
+    ../../util_tests
+  )
 }
 
 package()
