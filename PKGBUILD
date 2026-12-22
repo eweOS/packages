@@ -2,7 +2,7 @@
 
 pkgname=pawprint
 pkgver=0.2.1
-pkgrel=3
+pkgrel=4
 pkgdesc="A substitution of systemd-tmpfiles"
 url="https://github.com/eweOS/pawprint"
 license=(MIT)
@@ -13,7 +13,7 @@ source=("$pkgname::git+$url.git#tag=v$pkgver"
         pawprint-reload.hook
         pawprint-reload.script)
 sha256sums=('83960253358621ecf1132e0a22044e60010dbe49c9a4aca17c7c639e90024b03'
-            '5af09dfc706d37e96eb6376d6c6b4c43c58724dac815e9ac41919022da45df68'
+            '0ea1f6bda6f73842a5b8b8026c18c27de8b34b30262851a58438b2ad2d4d009e'
             'a47a75887d912acc603434e0b93d8407a2410e75892cd0599f884721144c868a'
             '1a22a7add0b8e29932ba7d2ac0efeb78d95807b1194e2c40862d1d7b09ef6675')
 
