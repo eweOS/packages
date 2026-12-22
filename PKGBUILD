@@ -1,7 +1,7 @@
 # Maintainer: Yao Zi <ziyao@disroot.org>
 
 pkgname=man-pages
-pkgver=6.20
+pkgver=6.21
 pkgrel=1
 pkgdesc='Linux kernel and C library user-space interface documentation.'
 url='https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/'
@@ -15,7 +15,7 @@ license=(BSD-2-Clause BSD-3-Clause BSD-4-Clause-UC GPL-1.0-or-later
 	 Linux-man-pages-copyleft MIT)
 source=("https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/snapshot/man-pages-$pkgver.tar.gz"
 	"install")
-sha256sums=('4b20f860126a6120a29a70f1d7bbca7d8e9e981beb25419b0e0904316db15370'
+sha256sums=('b81a6b13460e42030b5e85111f1c85cc853fbcf3b1b9e2be44d5eb410a5b7bbc'
             'd4e0bf360243e64398fc512cdb62ac41f5df7b07ddb50893aff3d1570b08b628')
 
 remove_man=(
