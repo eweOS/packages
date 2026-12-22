@@ -1,0 +1,52 @@
+diff --git a/library/uptime.c b/library/uptime.c
+index 3a3d4e6..2f2b725 100644
+--- a/library/uptime.c
++++ b/library/uptime.c
+@@ -30,7 +30,9 @@
+ #include <string.h>
+ #include <time.h>
+ #include <unistd.h>
+-#include <utmp.h>
++#include <utmps/config.h>
++#include <utmps/utmps.h>
++#include <utmpx.h>
+ #ifdef WITH_SYSTEMD
+ #include <systemd/sd-daemon.h>
+ #include <systemd/sd-login.h>
+@@ -67,11 +69,8 @@
+ PROCPS_EXPORT int procps_users(void)
+ {
+     int numuser = 0;
+-#ifdef HAVE_UTMP_X
+-    struct utmpx *ut;
+-#else
+-    struct utmp *ut;
+-#endif
++    struct utmpx ut;
++    utmps utmps_handle = UTMPS_ZERO;
+ 
+ #if defined(WITH_SYSTEMD) || defined(WITH_ELOGIND)
+     char **sessions_list;
+@@ -101,17 +100,13 @@
+     }
+ #endif
+ 
+-#ifdef HAVE_UTMP_X
+-    setutxent();
+-    while ((ut = getutxent())) {
+-#else
+-    setutent();
+-    while ((ut = getutent())) {
+-#endif
+-        if ((ut->ut_type == USER_PROCESS) && (ut->ut_name[0] != '\0'))
++    if (!utmps_start(&utmps_handle, UTMPS_UTMPD_PATH, 0, 0))
++        return 0;
++    while (utmps_getent(&utmps_handle, &ut, 0, 0)) {
++        if ((ut.ut_type == USER_PROCESS) && (ut.ut_user[0] != '\0'))
+             numuser++;
+     }
+-    endutent();
++    utmps_end(&utmps_handle);
+ 
+     return numuser;
+ }
