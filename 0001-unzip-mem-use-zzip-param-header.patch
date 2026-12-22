@@ -1,0 +1,11 @@
+--- a/bins/unzip-mem.c
++++ b/bins/unzip-mem.c
+@@ -21,7 +21,7 @@
+ 
+ #include <time.h>
+ 
+-#include <zzip/file.h> /* PATH_MAX */
++#include <zzip/__param.h> /* PATH_MAX */
+ 
+ #define ___  {
+ #define ____ }
