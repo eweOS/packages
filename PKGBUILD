@@ -5,7 +5,7 @@ pkgname=(
   wireplumber
   libwireplumber
 )
-pkgver=0.5.19
+pkgver=0.5.21
 pkgrel=1
 pkgdesc="Session / policy manager implementation for PipeWire"
 url="https://pipewire.pages.freedesktop.org/wireplumber/"
@@ -26,7 +26,7 @@ source=(
   wireplumber.user.service
   fix-enum.patch
 )
-sha256sums=('f9454eae3a5a6ca903c05ead2a7e47d7d3957fb0ffac3ebb11d92842603ae80f'
+sha256sums=('163f8e49725a1d442c7223799fad4764b1e07b18fd8218d6a4f9b2ac3096f844'
             '019fac03a27fef4f51d79cf6a390766dc91f0050a77e7b80c0d823c4921ec732'
             '02b051ad202a14d6e6f5fd53144731f668b44debb5cd86af4b249597135ff3a6')
 
@@ -50,9 +50,7 @@ build()
 
 check()
 {
-  cd $srcdir
-  # TODO: No such file or directory for test 9,14
-  #meson test -C build --print-errorlogs
+  meson test -C build --print-errorlogs
 }
 
 _ver=${pkgver:0:3}
