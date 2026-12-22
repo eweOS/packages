@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=nodejs
-pkgver=26.14.0
+pkgver=26.15.1
 pkgrel=1
 pkgdesc='JavaScript runtime'
 arch=(x86_64 aarch64 riscv64 loongarch64)
@@ -14,7 +14,7 @@ optdepends=('npm: package manager')
 #	non-word-sized atomic ops, as compiler-rt doesn't provide the library.
 source=("https://nodejs.org/dist/v${pkgver}/node-v${pkgver}.tar.xz"
         "0001-no-libatomic.patch")
-sha512sums=('1160b4faff4baaadc204a6055a028c06b84f2f2744b87ef7a27151c6f457c05f7241f3bca4c33cc392f8d59a338c46e7391572e8e64f4baaa40f60b5daaee5da'
+sha512sums=('ac014b7992e51a7cb095a33d18447c45b31ee0b05baff1e5bb6de0082b941da954edefc455e33bd4f20af660f7ce65a3750aea7a0e188303922b1b9a1e35a878'
             '7a27dc9dcb99be39f5925ef9a20f0afd2e1b475d72efd89c790516a01c5d35f38450fbb879f2d138d8abfa69a45ed73c44e2c0e603cb619a0476bc32764799c3')
 
 prepare() {
