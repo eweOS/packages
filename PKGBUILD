@@ -1,14 +1,14 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=svt-av1
-pkgver=4.1.0
+pkgver=4.3.0
 pkgrel=1
 pkgdesc='Scalable Video Technology AV1 encoder and decoder'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://gitlab.com/AOMediaCodec/SVT-AV1
 license=(
-  BSD-2-Clause
-  'custom: Alliance for Open Media Patent License 1.0'
+  BSD-3-Clause-Clear
+  LicenseRef-AOMPL-1.0
 )
 depends=(musl)
 makedepends=(
@@ -19,7 +19,7 @@ makedepends=(
 )
 provides=(libSvtAv1Enc.so)
 source=("git+https://gitlab.com/AOMediaCodec/SVT-AV1.git#tag=v${pkgver}")
-sha256sums=('d29ff8a576587ac18e5d4efa2468075081758ba00299ff7c8df6db606e19477f')
+sha256sums=('b052e420812c68be010a361060b2e593e30e8191db89535eed0c913fabc75b39')
 
 build() {
   cmake -S SVT-AV1 -B build -G Ninja \
