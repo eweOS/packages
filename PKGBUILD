@@ -1,8 +1,8 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=utmps
-pkgver=0.1.3.2
-pkgrel=3
+pkgver=0.1.3.4
+pkgrel=1
 pkgdesc='An implementation of the utmpx.h family of functions performing user accounting'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url='http://skarnet.org/software/utmps/'
@@ -18,7 +18,7 @@ source=(
   utmp.h
 )
 
-sha256sums=('b114d56aecac89c05cb4c0ed33c6388a02114b09de9cce384ab9b8a934698668'
+sha256sums=('12dcc102ad6ac81f81aecc4950733db94f35081947054b9b1473cac5c90810bc'
             'd0695f3d73bfc2dc13a56ee4cb40a1777309a87fbfb7a372349531f45ea5babc'
             '919ebab3e46586e8b58618be3241e5424838b1da23b86ff25f3528a84200cf1a'
             'cd4e9a446d0b6926603b8831dc5e29d2b9a652e11b865be5cf8e877d6adde745'
