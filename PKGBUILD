@@ -1,7 +1,7 @@
 # Maintainer: Yao Zi <me@ziyao.cc>
 
 pkgname=hdf5
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='HDF5 scientific data model implementation'
 url='https://www.hdfgroup.org/solutions/hdf5/'
@@ -12,7 +12,7 @@ makedepends=(cmake perl flang)
 provides=(libhdf5.so libhdf5_hl_f90cstub.so libhdf5_f90cstub.so
 	  libhdf5_hl_fortran.so libhdf5_fortran.so libhdf5_tools.so)
 source=("https://github.com/HDFGroup/hdf5/releases/download/$pkgver/hdf5.tar.gz")
-sha256sums=('1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16')
+sha256sums=('cd462ef0578927ae75f9e010a806b0dd28f19152db2abf6919cb94f9d5b9b8b0')
 
 build() {
 	local _enable_fortran=ON
