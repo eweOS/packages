@@ -1,7 +1,7 @@
 # Maintainer: Yukari Chiba <i@0x7f.cc>
 
 pkgname=fast_float
-pkgver=8.4.0
+pkgver=9.0.1
 pkgrel=1
 pkgdesc='Fast and exact implementation of the C++ from_chars functions for float and double types'
 arch=('any')
@@ -9,7 +9,7 @@ url="https://github.com/fastfloat/$pkgname"
 license=('Apache-2.0' 'BSL-1.0' 'MIT')
 makedepends=('cmake')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0bf4277827259720028bbef6c11d400f07482608bea5952b289baaef6af141a4')
+sha256sums=('d17f29096a4a05562eff5f9480deac1173ba860c39c44e46e974de7536a5ae8c')
 
 build() {
   cmake -B build -S $pkgname-$pkgver \
