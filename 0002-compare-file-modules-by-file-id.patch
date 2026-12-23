@@ -1,0 +1,73 @@
+From f0a1b836d9de18a6f19c253544c1975bafa6089e Mon Sep 17 00:00:00 2001
+From: Xeonacid <h.dwwwwww@gmail.com>
+Date: Fri, 19 Jun 2026 12:08:31 +0200
+Subject: [PATCH] Compare file modules by file id
+
+Module equality previously required matching names and Arc pointer identity. That is too strict for file-backed modules. In import-nested-item, orig-chap2 imports modules/chap2.typ directly, while chap2 is re-exported through module.typ. Both paths resolve to the same FileId, but the nested import evaluates chap2 with module.typ already on the import Route. Since Route is part of the memoized eval input, comemo may materialize a distinct Module value with a distinct Arc even though it represents the same file module.
+
+Keep the existing fast path for shared Arcs, but allow same-named file-backed modules to compare equal when their FileId matches. Implement Hash manually so file-backed modules hash by FileId while anonymous and other non-file modules keep the existing inner-value hash behavior.
+
+This fixes test failure on riscv64:
+
+    Running src/tests.rs (target/debug/deps/tests-eb14e3db602ad826)
+    import-nested-item (tests/suite/scripting/import.typ:49)
+      not annotated
+        Error: 5:2-5:25 Assertion failed: <module chap2> != <module chap2>
+
+Validation in riscv64:
+
+- cargo test -p typst-tests --test tests -- --exact import-nested-item --no-report --verbose
+
+- cargo test --workspace
+---
+ .../typst-library/src/foundations/module.rs   | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/crates/typst-library/src/foundations/module.rs b/crates/typst-library/src/foundations/module.rs
+index e54bff1e39c8704d5cbdaf878c665e903f050ee4..90baffb6c4289c99fa1a607048ddc246b6b2e005 100644
+--- a/crates/typst-library/src/foundations/module.rs
++++ b/crates/typst-library/src/foundations/module.rs
+@@ -1,4 +1,5 @@
+ use std::fmt::{self, Debug, Formatter};
++use std::hash::{Hash, Hasher};
+ use std::sync::Arc;
+ 
+ use ecow::{EcoString, eco_format};
+@@ -45,7 +46,7 @@ use crate::foundations::{Content, Repr, Scope, Value, ty};
+ /// therefore access its contents dynamically, using the
+ /// @dictionary.constructor[dictionary constructor].
+ #[ty(cast)]
+-#[derive(Clone, Hash)]
++#[derive(Clone)]
+ pub struct Module {
+     /// The module's name.
+     name: Option<EcoString>,
+@@ -176,6 +177,27 @@ impl Repr for Module {
+ 
+ impl PartialEq for Module {
+     fn eq(&self, other: &Self) -> bool {
+-        self.name == other.name && Arc::ptr_eq(&self.inner, &other.inner)
++        if self.name != other.name {
++            return false;
++        }
++
++        if Arc::ptr_eq(&self.inner, &other.inner) {
++            return true;
++        }
++
++        matches!(
++            (self.inner.file_id, other.inner.file_id),
++            (Some(self_id), Some(other_id)) if self_id == other_id
++        )
++    }
++}
++
++impl Hash for Module {
++    fn hash<H: Hasher>(&self, state: &mut H) {
++        self.name.hash(state);
++        match self.inner.file_id {
++            Some(file_id) => file_id.hash(state),
++            None => self.inner.hash(state),
++        }
+     }
+ }
