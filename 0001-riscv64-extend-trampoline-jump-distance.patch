@@ -1,0 +1,27 @@
+From de101ad2e8ae1c92266182741973cf4258744dd4 Mon Sep 17 00:00:00 2001
+From: Alex Crichton <alex@alexcrichton.com>
+Date: Fri, 20 Oct 2023 13:44:30 -0700
+Subject: [PATCH] riscv64: Extend distance trampolines can jump
+
+Use a PIC-friendly set of instructions to enable destination of the
+trampoline to be more than 4k away from the tail call site of the
+trampoline itself.
+---
+ crates/runtime/src/trampolines/riscv64.rs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/crates/runtime/src/trampolines/riscv64.rs b/crates/runtime/src/trampolines/riscv64.rs
+index e3b06863b21772b54eff4a0bbc6f1d89c5255ac0..b43afcbf451866091309e37de2b5ce162a678f3d 100644
+--- a/crates/runtime/src/trampolines/riscv64.rs
++++ b/crates/runtime/src/trampolines/riscv64.rs
+@@ -17,7 +17,9 @@ macro_rules! wasm_to_libcall_trampoline {
+                     sd ra, 32(t0)
+ 
+                     // Tail call to the actual implementation of this libcall.
+-                    j {}
++                .Lhi_{0}:
++                    auipc t0, %pcrel_hi({0})
++                    jalr x0, %pcrel_lo(.Lhi_{0})(t0)
+ 
+                     .cfi_endproc
+                 ",
