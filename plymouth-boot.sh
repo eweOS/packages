@@ -13,7 +13,7 @@ case "$1" in
 
   start)
     if [ -f /run/plymouth/pid ]; then
-      /usr/bin/plymouth quit || :
+      /usr/bin/plymouth --wait quit || :
       # ensure pid file is removed
       rm -f /run/plymouth/pid
     fi
