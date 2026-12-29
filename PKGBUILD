@@ -3,7 +3,7 @@
 _name=TypeScript
 pkgname=typescript
 pkgver=7.1.2
-pkgrel=1
+pkgrel=2
 pkgdesc='JavaScript with syntax for types'
 arch=(x86_64 aarch64 riscv64 loongarch64)
 url=https://www.typescriptlang.org
@@ -15,7 +15,7 @@ sha256sums=(d6b2903e9ba50144a3d5580bdc9d59e80f0a0534574f4afee94088574b727fca)
 
 prepare() {
   cd $_name-$pkgver
-  npm ci
+  npm ci --ignore-scripts
   go -C tools mod download
   go -C tsc mod download
 }
